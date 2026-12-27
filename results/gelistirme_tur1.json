@@ -1,0 +1,1769 @@
+[
+  {
+    "surum": "v1",
+    "id": "G01",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "veritabani",
+      "ciddiyet": "yuksek",
+      "bilesen": "db-pool, web",
+      "kanit": [
+        "Active connections: 50/50, waiting: 12",
+        "Active connections: 50/50, waiting: 87",
+        "Timeout: no free connection after 30000ms",
+        "GET /orders 500 30012ms",
+        "GET /products 500 30009ms",
+        "POST /checkout 500 30015ms"
+      ],
+      "olasi_neden": "Veritabanı bağlantı havuzu (connection pool) maksimum kapasitesine (50/50) ulaştığı için yeni istekler bekletiliyor. Bu durumun sonucu olarak sunucu yanıt süresi çok artmış ve kritik işlemler (sipariş, ürün listesi, ödeme) başarısız olmuş (HTTP 500 hatası). Bağlantı sayısı ile bekleme süresinin artışı arasında doğrudan bir korelasyon var.",
+      "cozum": [
+        "Veritabanı sorgu performansının iyileştirilmesi (indexleme, query optimizasyonu).",
+        "Bağlantı havuzu boyutunun artırılması (50'den yüksek bir değer).",
+        "Bekleyen bağlantıları yönetmek için 'connection timeout' veya 'max wait time' ayarlarının revize edilmesi.",
+        "Yüksek yük dönemlerinde otomatik ölçeklendirme (scaling) mekanizmalarının devreye alınması."
+      ],
+      "ozet": "Veritabanı bağlantı havuzu tamamen dolduğunda sunucu yanıt süresinin artması ve kritik API isteklerinin başarısız olmasıyla ilgili yüksek ciddiyette bir veritabanı darboğazı sorunu yaşanmaktadır."
+    },
+    "sure_sn": 17.0,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"veritabani\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"db-pool, web\",\n  \"kanit\": [\n    \"Active connections: 50/50, waiting: 12\",\n    \"Active connections: 50/50, waiting: 87\",\n    \"Timeout: no free connection after 30000ms\",\n    \"GET /orders 500 30012ms\",\n    \"GET /products 500 30009ms\",\n    \"POST /checkout 500 30015ms\"\n  ],\n  \"olasi_neden\": \"Veritabanı bağlantı havuzu (connection pool) maksimum kapasitesine (50/50) ulaştığı için yeni istekler bekletiliyor. Bu durumun sonucu olarak sunucu yanıt süresi çok artmış ve kritik işlemler (sipariş, ürün listesi, ödeme) başarısız olmuş (HTTP 500 hatası). Bağlantı sayısı ile bekleme süresinin artışı arasında doğrudan bir korelasyon var.\",\n  \"cozum\": [\n    \"Veritabanı sorgu performansının iyileştirilmesi (indexleme, query optimizasyonu).\",\n    \"Bağlantı havuzu boyutunun artırılması (50'den yüksek bir değer).\",\n    \"Bekleyen bağlantıları yönetmek için 'connection timeout' veya 'max wait time' ayarlarının revize edilmesi.\",\n    \"Yüksek yük dönemlerinde otomatik ölçeklendirme (scaling) mekanizmalarının devreye alınması.\"\n  ],\n  \"ozet\": \"Veritabanı bağlantı havuzu tamamen dolduğunda sunucu yanıt süresinin artması ve kritik API isteklerinin başarısız olmasıyla ilgili yüksek ciddiyette bir veritabanı darboğazı sorunu yaşanmaktadır.\"\n}\n```",
+        "sure_sn": 17.0,
+        "girdi_token": 395,
+        "cikti_token": 450,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G02",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "orta",
+      "bilesen": "mail-service",
+      "kanit": [
+        "connect to smtp.example.com:587 timed out after 30s",
+        "34 mails waiting in queue"
+      ],
+      "olasi_neden": "SMTP sunucusuna bağlanmada zaman aşımı (timeout) yaşanması ve e-posta kuyusundaki mesajların birikmesi nedeniyle servis performansında düşüş veya kesinti riski.",
+      "cozum": [
+        "SMTP sunucusunun erişilebilirliğini kontrol etmek (ping testleri vb.)",
+        "Mail servisinin bağlantı sınırlarını ve retry mekanizmasını incelemek",
+        "Kuyudaki mesajları temizlemek veya önceliklendirme yapmak",
+        "SMTP sunucusu ile iletişime geçip durumun nedenini öğrenmek"
+      ],
+      "ozet": "Mail servisi, e-posta gönderirken SMTP sunucusuna bağlanırken zaman aşımı yaşamış ve kuyuda mesaj birikmesi yaşanmıştır."
+    },
+    "sure_sn": 9.88,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": \"mail-service\",\n  \"kanit\": [\n    \"connect to smtp.example.com:587 timed out after 30s\",\n    \"34 mails waiting in queue\"\n  ],\n  \"olasi_neden\": \"SMTP sunucusuna bağlanmada zaman aşımı (timeout) yaşanması ve e-posta kuyusundaki mesajların birikmesi nedeniyle servis performansında düşüş veya kesinti riski.\",\n  \"cozum\": [\n    \"SMTP sunucusunun erişilebilirliğini kontrol etmek (ping testleri vb.)\",\n    \"Mail servisinin bağlantı sınırlarını ve retry mekanizmasını incelemek\",\n    \"Kuyudaki mesajları temizlemek veya önceliklendirme yapmak\",\n    \"SMTP sunucusu ile iletişime geçip durumun nedenini öğrenmek\"\n  ],\n  \"ozet\": \"Mail servisi, e-posta gönderirken SMTP sunucusuna bağlanırken zaman aşımı yaşamış ve kuyuda mesaj birikmesi yaşanmıştır.\"\n}\n```",
+        "sure_sn": 9.88,
+        "girdi_token": 351,
+        "cikti_token": 254,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G03",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "bellek",
+      "ciddiyet": "yuksek",
+      "bilesen": "catalog-service",
+      "kanit": [
+        "Heap usage 97% (1987MB/2048MB)",
+        "java.lang.OutOfMemoryError: Java heap space",
+        "Process terminated"
+      ],
+      "olasi_neden": "Ürün indeksini yeniden oluşturma işlemi sırasında (412.000 öğe) bellek kullanımı kritik seviyeye ulaştı ve JVM Heap alanı dolduğunda sunucu çöktü.",
+      "cozum": [
+        "JVM heap boyutunu artırarak (örneğin 2048MB'den daha fazla)",
+        "IndexBuilder sınıfının optimize edilerek bellek tüketiminin azaltılması",
+        "İş yükünün dağıtılması veya tarayıcıda çalıştırma yerine batch işlemlerine çevrilmesi"
+      ],
+      "ozet": "Catalog-service sunucusu, ürün indeksini yeniden oluştururken kritik bir bellek tıkanıklığı (OutOfMemoryError) yaşadı ve işlemi sonlandırdı. Bu durum, gateway katmanında da 503 hatası olarak yansıdı."
+    },
+    "sure_sn": 11.1,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"bellek\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"catalog-service\",\n  \"kanit\": [\n    \"Heap usage 97% (1987MB/2048MB)\",\n    \"java.lang.OutOfMemoryError: Java heap space\",\n    \"Process terminated\"\n  ],\n  \"olasi_neden\": \"Ürün indeksini yeniden oluşturma işlemi sırasında (412.000 öğe) bellek kullanımı kritik seviyeye ulaştı ve JVM Heap alanı dolduğunda sunucu çöktü.\",\n  \"cozum\": [\n    \"JVM heap boyutunu artırarak (örneğin 2048MB'den daha fazla)\",\n    \"IndexBuilder sınıfının optimize edilerek bellek tüketiminin azaltılması\",\n    \"İş yükünün dağıtılması veya tarayıcıda çalıştırma yerine batch işlemlerine çevrilmesi\"\n  ],\n  \"ozet\": \"Catalog-service sunucusu, ürün indeksini yeniden oluştururken kritik bir bellek tıkanıklığı (OutOfMemoryError) yaşadı ve işlemi sonlandırdı. Bu durum, gateway katmanında da 503 hatası olarak yansıdı.\"\n}\n```",
+        "sure_sn": 11.1,
+        "girdi_token": 383,
+        "cikti_token": 296,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G04",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "backup",
+      "kanit": [
+        "write /mnt/backup/db-20261208.dump: no space left on device",
+        "/mnt/backup usage 100% (500G/500G)"
+      ],
+      "olasi_neden": "Yedekleme hedef dizinin ( /mnt/backup ) disk doluluğu %100'e ulaştığı için yedekleme işleminin tamamlanamaması.",
+      "cozum": [
+        "Dizinin boş alanı kontrol edilmeli ve gereksiz dosyalar temizlenmelidir.",
+        "Yedekleme hedef dizinin ( /mnt/backup ) kapasitesi artırılmalı veya farklı bir konuma yönlendirilmelidir.",
+        "Disk doluluk oranını izleyen otomatik uyarı mekanizmaları kurulmalıdır."
+      ],
+      "ozet": "Gece yedekleme işleminin, hedef dizinin %100 dolu olması nedeniyle başarısız olduğu ve yedeklemenin iptal edildiği tespit edilmiştir."
+    },
+    "sure_sn": 10.43,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"backup\",\n  \"kanit\": [\n    \"write /mnt/backup/db-20261208.dump: no space left on device\",\n    \"/mnt/backup usage 100% (500G/500G)\"\n  ],\n  \"olasi_neden\": \"Yedekleme hedef dizinin ( /mnt/backup ) disk doluluğu %100'e ulaştığı için yedekleme işleminin tamamlanamaması.\",\n  \"cozum\": [\n    \"Dizinin boş alanı kontrol edilmeli ve gereksiz dosyalar temizlenmelidir.\",\n    \"Yedekleme hedef dizinin ( /mnt/backup ) kapasitesi artırılmalı veya farklı bir konuma yönlendirilmelidir.\",\n    \"Disk doluluk oranını izleyen otomatik uyarı mekanizmaları kurulmalıdır.\"\n  ],\n  \"ozet\": \"Gece yedekleme işleminin, hedef dizinin %100 dolu olması nedeniyle başarısız olduğu ve yedeklemenin iptal edildiği tespit edilmiştir.\"\n}\n```",
+        "sure_sn": 10.43,
+        "girdi_token": 348,
+        "cikti_token": 280,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G05",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "kimlik",
+      "ciddiyet": "yuksek",
+      "bilesen": "sshd, fail2ban",
+      "kanit": [
+        "Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2",
+        "Dec  9 04:11:05 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2",
+        "Dec  9 04:11:09 srv1 sshd[2214]: Failed password for invalid user admin from <IP_1> port 51040 ssh2",
+        "Dec  9 04:11:12 srv1 sshd[2214]: Failed password for invalid user admin from <IP_1> port 51040 ssh2",
+        "Dec  9 04:11:13 srv1 fail2ban[801]: NOTICE [sshd] Ban <IP_1>"
+      ],
+      "olasi_neden": "Hedeflenmiş bir IP adresinden (brute-force saldırısı) root ve admin kullanıcıları için şifre tahmin etme denemeleri yapılmıştır. Fail2ban servisi bu tekrarlayan başarısız denemeleri tespit ederek IP adresini geçici olarak banlamıştır.",
+      "cozum": [
+        "Saldırganın IP adresinin ( <IP_1> ) kalıcı olarak fail2ban ile banlanmasını sağlayacak kuralları güncelleştirin.",
+        "SSH sunucusu için 'PermitRootLogin no' ayarını doğrulayın ve root kullanıcının SSH üzerinden giriş yapmasını engellemek için gerekli güvenlik politikalarını uygulayın.",
+        "Güvenli şifre oluşturma politikalarını (örneğin: karmaşık karakter gerekliliği) etkinleştirmeyi veya güçlendirmeyi düşünün.",
+        "Saldırgan IP adresinin kaynak kodunda olup olmadığını kontrol etmek için WHOIS sorgusu yapın."
+      ],
+      "ozet": "Log kayıtları, bir sunucuya yönelik yoğun ve hedeflenmiş bir SSH şifre kırma saldırısı olduğunu göstermektedir. Saldırı root ve admin kullanıcılarına yönelmiştir. Fail2ban güvenlik servisi bu saldırıyı tespit edip IP adresini banlamıştır."
+    },
+    "sure_sn": 21.5,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"kimlik\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"sshd, fail2ban\",\n  \"kanit\": [\n    \"Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2\",\n    \"Dec  9 04:11:05 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2\",\n    \"Dec  9 04:11:09 srv1 sshd[2214]: Failed password for invalid user admin from <IP_1> port 51040 ssh2\",\n    \"Dec  9 04:11:12 srv1 sshd[2214]: Failed password for invalid user admin from <IP_1> port 51040 ssh2\",\n    \"Dec  9 04:11:13 srv1 fail2ban[801]: NOTICE [sshd] Ban <IP_1>\"\n  ],\n  \"olasi_neden\": \"Hedeflenmiş bir IP adresinden (brute-force saldırısı) root ve admin kullanıcıları için şifre tahmin etme denemeleri yapılmıştır. Fail2ban servisi bu tekrarlayan başarısız denemeleri tespit ederek IP adresini geçici olarak banlamıştır.\",\n  \"cozum\": [\n    \"Saldırganın IP adresinin ( <IP_1> ) kalıcı olarak fail2ban ile banlanmasını sağlayacak kuralları güncelleştirin.\",\n    \"SSH sunucusu için 'PermitRootLogin no' ayarını doğrulayın ve root kullanıcının SSH üzerinden giriş yapmasını engellemek için gerekli güvenlik politikalarını uygulayın.\",\n    \"Güvenli şifre oluşturma politikalarını (örneğin: karmaşık karakter gerekliliği) etkinleştirmeyi veya güçlendirmeyi düşünün.\",\n    \"Saldırgan IP adresinin kaynak kodunda olup olmadığını kontrol etmek için WHOIS sorgusu yapın.\"\n  ],\n  \"ozet\": \"Log kayıtları, bir sunucuya yönelik yoğun ve hedeflenmiş bir SSH şifre kırma saldırısı olduğunu göstermektedir. Saldırı root ve admin kullanıcılarına yönelmiştir. Fail2ban güvenlik servisi bu saldırıyı tespit edip IP adresini banlamıştır.\"\n}\n```",
+        "sure_sn": 21.5,
+        "girdi_token": 365,
+        "cikti_token": 577,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G06",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "yuksek",
+      "bilesen": "nginx",
+      "kanit": [
+        "unknown directive \"proxy_passs\" in /etc/nginx/sites-enabled/shop.conf:24",
+        "configuration file ... test failed",
+        "nginx.service: Failed with result 'exit-code'",
+        "Failed to start nginx web server"
+      ],
+      "olasi_neden": "Nginx konfigürasyon dosyasında (shop.conf) yanlış veya geçersiz bir direktif ('proxy_passs') kullanılmıştır. Bu hata, sunucunun başlatılmasını engellemiştir.",
+      "cozum": [
+        "Yanlış yazılan 'proxy_passs' ifadesini kontrol edin ve doğru olan 'proxy_pass' olarak düzeltin.",
+        "Düzeltmeyi yaptıktan sonra Nginx'in konfigürasyon testini çalıştırın: `nginx -t`.",
+        "Test başarılı olursa, Nginx servisini yeniden başlatın: `systemctl restart nginx`.",
+        "Hata mesajı tekrar gelirse, dosya içeriğini ve syntax kurallarını detaylıca inceleyin."
+      ],
+      "ozet": "Nginx sunucusu, konfigürasyon dosyasında geçersiz bir direktif ('proxy_passs') nedeniyle başlatılamadı. Bu durum, web servisinin tamamen durmasına neden oldu."
+    },
+    "sure_sn": 12.48,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"yapilandirma\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"nginx\",\n  \"kanit\": [\n    \"unknown directive \\\"proxy_passs\\\" in /etc/nginx/sites-enabled/shop.conf:24\",\n    \"configuration file ... test failed\",\n    \"nginx.service: Failed with result 'exit-code'\",\n    \"Failed to start nginx web server\"\n  ],\n  \"olasi_neden\": \"Nginx konfigürasyon dosyasında (shop.conf) yanlış veya geçersiz bir direktif ('proxy_passs') kullanılmıştır. Bu hata, sunucunun başlatılmasını engellemiştir.\",\n  \"cozum\": [\n    \"Yanlış yazılan 'proxy_passs' ifadesini kontrol edin ve doğru olan 'proxy_pass' olarak düzeltin.\",\n    \"Düzeltmeyi yaptıktan sonra Nginx'in konfigürasyon testini çalıştırın: `nginx -t`.\",\n    \"Test başarılı olursa, Nginx servisini yeniden başlatın: `systemctl restart nginx`.\",\n    \"Hata mesajı tekrar gelirse, dosya içeriğini ve syntax kurallarını detaylıca inceleyin.\"\n  ],\n  \"ozet\": \"Nginx sunucusu, konfigürasyon dosyasında geçersiz bir direktif ('proxy_passs') nedeniyle başlatılamadı. Bu durum, web servisinin tamamen durmasına neden oldu.\"\n}\n```",
+        "sure_sn": 12.48,
+        "girdi_token": 312,
+        "cikti_token": 333,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G07",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": false,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "dusuk",
+      "bilesen": "deploy, web",
+      "kanit": [
+        "2026-12-11 10:00:06 WARN [web] Option \"legacyRouter\" is deprecated and will be removed in version 7",
+        "2026-12-11 10:00:10 INFO [deploy] Health check passed (3/3)",
+        "2026-12-11 10:00:15 INFO [web] GET / 200 24ms",
+        "2026-12-11 10:00:19 INFO [web] POST /checkout 200 131ms"
+      ],
+      "olasi_neden": "Sunucunun normal çalışması sırasında, eski bir yapılandırma seçeneği ('legacyRouter') kullanımda bulunurken deprekonseksiyon uyarısı verildi. Sunucu başlatıldıktan sonra tüm sağlık kontrolleri geçti ve istekler başarıyla işlendi.",
+      "cozum": "LegacyRouter seçeneğinin kaldırılması planlanan bir versiyonda (v7) kullanılmaması veya yeni bir rotalama mekanizması ile değiştirilmesi önerilir. Bu durum, sunucunun mevcut sürümünde çalışmasını etkilemez ancak uzun vadede gelecekteki güncellemelerle uyumsuzluğa neden olabilir.",
+      "ozet": "Sunucu başarıyla başlatıldı ve tüm servisler (web, deploy) normal şekilde çalışıyor. Tek dikkat edilmesi gereken nokta, eski bir yapılandırma seçeneğinin deprekonseksiyon uyarısı vermesi ve bu durumun v7'de kaldırılacağı bilgisi."
+    },
+    "sure_sn": 15.95,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"yapilandirma\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": \"deploy, web\",\n  \"kanit\": [\n    \"2026-12-11 10:00:06 WARN [web] Option \\\"legacyRouter\\\" is deprecated and will be removed in version 7\",\n    \"2026-12-11 10:00:10 INFO [deploy] Health check passed (3/3)\",\n    \"2026-12-11 10:00:15 INFO [web] GET / 200 24ms\",\n    \"2026-12-11 10:00:19 INFO [web] POST /checkout 200 131ms\"\n  ],\n  \"olasi_neden\": \"Sunucunun normal çalışması sırasında, eski bir yapılandırma seçeneği ('legacyRouter') kullanımda bulunurken deprekonseksiyon uyarısı verildi. Sunucu başlatıldıktan sonra tüm sağlık kontrolleri geçti ve istekler başarıyla işlendi.\",\n  \"cozum\": \"LegacyRouter seçeneğinin kaldırılması planlanan bir versiyonda (v7) kullanılmaması veya yeni bir rotalama mekanizması ile değiştirilmesi önerilir. Bu durum, sunucunun mevcut sürümünde çalışmasını etkilemez ancak uzun vadede gelecekteki güncellemelerle uyumsuzluğa neden olabilir.\",\n  \"ozet\": \"Sunucu başarıyla başlatıldı ve tüm servisler (web, deploy) normal şekilde çalışıyor. Tek dikkat edilmesi gereken nokta, eski bir yapılandırma seçeneğinin deprekonseksiyon uyarısı vermesi ve bu durumun v7'de kaldırılacağı bilgisi.\"\n}\n```",
+        "sure_sn": 15.95,
+        "girdi_token": 334,
+        "cikti_token": 425,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G08",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": false,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "yuksek",
+      "bilesen": "web_server",
+      "kanit": [
+        "2026-12-12 13:40:09 ERROR [web] GET /invoices 500 61ms",
+        "2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91",
+        "2026-12-12 13:40:30 ERROR [web] GET /invoices 500 58ms"
+      ],
+      "olasi_neden": "Sunucunun 'invoices' endpoint'ine gelen istekler sırasında kritik bir hata (Internal Error) oluştu ve sunucu bu isteği işleyemeyen 500 hatası döndürdü. Bu durum, sunucu tarafında kod hatası, kaynak tıkanıklığı veya veritabanı bağlantısı kesintisi gibi nedenlerden kaynaklanıyor olabilir.",
+      "cozum": [
+        "Trace ID (7f3a91) referansını kullanarak sunucu loglarını inceleyerek hatanın tam kaynağını tespit etmek.",
+        "Sunucu tarafında 'invoices' endpoint'ü için yapılan kod incelemesini (code review) gerçekleştirmek.",
+        "Veritabanı bağlantısı durumunu kontrol etmek ve gerekirse yeniden başlatmak.",
+        "Benzer hataların tekrarlamaması için sunucuyu yeniden başlatmak (restart)."
+      ],
+      "ozet": "Sunucu, /invoices adresine yapılan isteklerde sürekli olarak 500 Internal Server Error hatası veriyor. Bu durum, sunucu tarafında kritik bir hata olduğunu gösterir ve kullanıcıların bu sayfayı görüntülemesini engelliyor."
+    },
+    "sure_sn": 16.83,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"web_server\",\n  \"kanit\": [\n    \"2026-12-12 13:40:09 ERROR [web] GET /invoices 500 61ms\",\n    \"2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91\",\n    \"2026-12-12 13:40:30 ERROR [web] GET /invoices 500 58ms\"\n  ],\n  \"olasi_neden\": \"Sunucunun 'invoices' endpoint'ine gelen istekler sırasında kritik bir hata (Internal Error) oluştu ve sunucu bu isteği işleyemeyen 500 hatası döndürdü. Bu durum, sunucu tarafında kod hatası, kaynak tıkanıklığı veya veritabanı bağlantısı kesintisi gibi nedenlerden kaynaklanıyor olabilir.\",\n  \"cozum\": [\n    \"Trace ID (7f3a91) referansını kullanarak sunucu loglarını inceleyerek hatanın tam kaynağını tespit etmek.\",\n    \"Sunucu tarafında 'invoices' endpoint'ü için yapılan kod incelemesini (code review) gerçekleştirmek.\",\n    \"Veritabanı bağlantısı durumunu kontrol etmek ve gerekirse yeniden başlatmak.\",\n    \"Benzer hataların tekrarlamaması için sunucuyu yeniden başlatmak (restart).\"\n  ],\n  \"ozet\": \"Sunucu, /invoices adresine yapılan isteklerde sürekli olarak 500 Internal Server Error hatası veriyor. Bu durum, sunucu tarafında kritik bir hata olduğunu gösterir ve kullanıcıların bu sayfayı görüntülemesini engelliyor.\"\n}\n```",
+        "sure_sn": 16.83,
+        "girdi_token": 337,
+        "cikti_token": 434,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G09",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "postgresql",
+      "kanit": [
+        "/var/lib/postgresql usage 99%",
+        "could not write to file \"pg_wal/xlogtemp.88\": No space left on device",
+        "shutting down"
+      ],
+      "olasi_neden": "Veritabanı disk alanı tükendiği için WAL (Write-Ahead Log) dosyasına yazamıyor. Bu durum veritabanının düzgün çalışmasını engelliyor ve sunucuyu kapatmaya neden oluyor.",
+      "cozum": [
+        "Disk kullanımı oranını kontrol edin (df -h komutu ile).",
+        "Veritabanı log dosyalarını temizleyin veya arşivleyin.",
+        "Veritabanı verilerini optimize ederek disk kullanımını düşürün.",
+        "Daha fazla disk alanı ekleyin."
+      ],
+      "ozet": "Sunucu, PostgreSQL veritabanının disk kullanımı %99 seviyesine ulaştığında kritik bir hata ile durdu. Bu durum, yazma işlemlerinin engellenmesine ve sunucunun otomatik olarak kapatılmasına yol açtı."
+    },
+    "sure_sn": 11.33,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"postgresql\",\n  \"kanit\": [\n    \"/var/lib/postgresql usage 99%\",\n    \"could not write to file \\\"pg_wal/xlogtemp.88\\\": No space left on device\",\n    \"shutting down\"\n  ],\n  \"olasi_neden\": \"Veritabanı disk alanı tükendiği için WAL (Write-Ahead Log) dosyasına yazamıyor. Bu durum veritabanının düzgün çalışmasını engelliyor ve sunucuyu kapatmaya neden oluyor.\",\n  \"cozum\": [\n    \"Disk kullanımı oranını kontrol edin (df -h komutu ile).\",\n    \"Veritabanı log dosyalarını temizleyin veya arşivleyin.\",\n    \"Veritabanı verilerini optimize ederek disk kullanımını düşürün.\",\n    \"Daha fazla disk alanı ekleyin.\"\n  ],\n  \"ozet\": \"Sunucu, PostgreSQL veritabanının disk kullanımı %99 seviyesine ulaştığında kritik bir hata ile durdu. Bu durum, yazma işlemlerinin engellenmesine ve sunucunun otomatik olarak kapatılmasına yol açtı.\"\n}\n```",
+        "sure_sn": 11.33,
+        "girdi_token": 368,
+        "cikti_token": 293,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v1",
+    "id": "G10",
+    "json_gecerli": true,
+    "sema_uygun": false,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "yuksek",
+      "bilesen": "cargo-api.example.com:443",
+      "kanit": [
+        "2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out",
+        "2026-12-14 15:22:05 ERROR [web] GET /tracking/8841 504 10004ms",
+        "2026-12-14 15:22:18 ERROR [shipping-client] cargo-api.example.com:443 connection timed out",
+        "2026-12-14 15:22:18 ERROR [web] GET /tracking/9017 504 10002ms"
+      ],
+      "olasi_neden": "Cargo API sunucusu ile bağlantı kesintisi yaşanmış ve bu durum, takip (tracking) sayfalarının yüklenememesine neden olan bir ağ hatasıdır.",
+      "cozum": "Ağ trafiğini analiz etmek veya Cargo API sunucusunun durumunu kontrol etmek için 'tracert' veya 'telnet' komutları kullanılmalı; ayrıca sunucu tarafında yüksek yük veya donma sorunu araştırılmalıdır.",
+      "ozet": "Kargo takip sayfası yüklenirken 504 hatası alınıyor. Sorunun kaynağı, kargo API sunucusu ile bağlantının zaman aşımına uğraması (connection timed out) olarak tespit edildi."
+    },
+    "sure_sn": 14.52,
+    "cagrilar": [
+      {
+        "prompt": "v1_zero_shot.md",
+        "metin": "```json\n{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"cargo-api.example.com:443\",\n  \"kanit\": [\n    \"2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out\",\n    \"2026-12-14 15:22:05 ERROR [web] GET /tracking/8841 504 10004ms\",\n    \"2026-12-14 15:22:18 ERROR [shipping-client] cargo-api.example.com:443 connection timed out\",\n    \"2026-12-14 15:22:18 ERROR [web] GET /tracking/9017 504 10002ms\"\n  ],\n  \"olasi_neden\": \"Cargo API sunucusu ile bağlantı kesintisi yaşanmış ve bu durum, takip (tracking) sayfalarının yüklenememesine neden olan bir ağ hatasıdır.\",\n  \"cozum\": \"Ağ trafiğini analiz etmek veya Cargo API sunucusunun durumunu kontrol etmek için 'tracert' veya 'telnet' komutları kullanılmalı; ayrıca sunucu tarafında yüksek yük veya donma sorunu araştırılmalıdır.\",\n  \"ozet\": \"Kargo takip sayfası yüklenirken 504 hatası alınıyor. Sorunun kaynağı, kargo API sunucusu ile bağlantının zaman aşımına uğraması (connection timed out) olarak tespit edildi.\"\n}\n```",
+        "sure_sn": 14.52,
+        "girdi_token": 403,
+        "cikti_token": 383,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G01",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "veritabani",
+      "ciddiyet": "yuksek",
+      "bilesen": "db-pool",
+      "kanit": "2026-12-05 14:02:45 ERROR [db-pool] Timeout: no free connection after 30000ms",
+      "olasi_neden": "Veritabanı bağlantı havuzu (pool) maksimum kapasitesine ulaştığı için yeni istekler zaman aşımında hata alarak sunucuya gönderilemedi.",
+      "cozum": [
+        "Veritabanı bağlantı havuzunun maksimum bağlantı sayısını artırın.",
+        "Kullanıcıların beklediği süre (timeout) değerini uzatın.",
+        "Aktif bağlantıları manuel olarak kapatıp havuzu yeniden başlatın."
+      ],
+      "ozet": "Veritabanına bağlanmak için çok fazla kişi aynı anda çalıştığı için sistem, yeni istekleri işleyemeyeceği için kullanıcıya hata verdi ve servis durdu."
+    },
+    "sure_sn": 10.98,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"veritabani\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"db-pool\",\n  \"kanit\": \"2026-12-05 14:02:45 ERROR [db-pool] Timeout: no free connection after 30000ms\",\n  \"olasi_neden\": \"Veritabanı bağlantı havuzu (pool) maksimum kapasitesine ulaştığı için yeni istekler zaman aşımında hata alarak sunucuya gönderilemedi.\",\n  \"cozum\": [\n    \"Veritabanı bağlantı havuzunun maksimum bağlantı sayısını artırın.\",\n    \"Kullanıcıların beklediği süre (timeout) değerini uzatın.\",\n    \"Aktif bağlantıları manuel olarak kapatıp havuzu yeniden başlatın.\"\n  ],\n  \"ozet\": \"Veritabanına bağlanmak için çok fazla kişi aynı anda çalıştığı için sistem, yeni istekleri işleyemeyeceği için kullanıcıya hata verdi ve servis durdu.\"\n}",
+        "sure_sn": 10.98,
+        "girdi_token": 823,
+        "cikti_token": 245,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G02",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "2026-12-06 11:20:32 ERROR [mail-service] connect to smtp.example.com:587 timed out after 30s",
+      "olasi_neden": "Sunucu, yeni kayıt olan kullanıcılar için gönderilecek e-postaları gönderirken dış SMTP servisine bağlanamıyor.",
+      "cozum": [
+        "SMTP sunucusunun (smtp.example.com) erişilebilirliğini kontrol edin.",
+        "Kullanıcıların e-posta gönderme özelliğini geçici olarak devre dışı bırakın.",
+        "Eğer sorun devam ederse, ağ ayarlarını veya DNS kayıtlarını gözden geçirin."
+      ],
+      "ozet": "Sistem çalışıyor ancak yeni kullanıcılar için e-posta gönderme özelliği şu an kullanılamıyor. Sunucu dış mail servisine bağlanamıyor ve bekleyen e-postalar var."
+    },
+    "sure_sn": 10.96,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-06 11:20:32 ERROR [mail-service] connect to smtp.example.com:587 timed out after 30s\",\n  \"olasi_neden\": \"Sunucu, yeni kayıt olan kullanıcılar için gönderilecek e-postaları gönderirken dış SMTP servisine bağlanamıyor.\",\n  \"cozum\": [\n    \"SMTP sunucusunun (smtp.example.com) erişilebilirliğini kontrol edin.\",\n    \"Kullanıcıların e-posta gönderme özelliğini geçici olarak devre dışı bırakın.\",\n    \"Eğer sorun devam ederse, ağ ayarlarını veya DNS kayıtlarını gözden geçirin.\"\n  ],\n  \"ozet\": \"Sistem çalışıyor ancak yeni kullanıcılar için e-posta gönderme özelliği şu an kullanılamıyor. Sunucu dış mail servisine bağlanamıyor ve bekleyen e-postalar var.\"\n}",
+        "sure_sn": 10.96,
+        "girdi_token": 779,
+        "cikti_token": 244,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G03",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "bellek",
+      "ciddiyet": "yuksek",
+      "bilesen": "catalog-service",
+      "kanit": "2026-12-07 20:45:38 WARN [catalog-service] Heap usage 97% (1987MB/2048MB) ... 2026-12-07 20:45:44 ERROR [catalog-service] java.lang.OutOfMemoryError: Java heap space",
+      "olasi_neden": "Ürün indeksini yeniden oluştururken bellek kullanımı %97'ye ulaştı ve sistem, bu aşırı yüklemeyi tolere edemeyecek şekilde çöktü.",
+      "cozum": [
+        "Java Heap Space limitini artırın veya mevcut veriyi daha az hafıza gerektiren bir yapıya dönüştürün.",
+        "İndeks yeniden oluşturulma işlemini parçalara bölerek (chunking) yapın.",
+        "Yüksek yük anlarında otomatik ölçeklendirme (scaling) ayarlarını kontrol edin."
+      ],
+      "ozet": "Sistem, ürün verilerini işlemek için çok fazla bellek kullandı ve dondu. Bu durum nedeniyle sunucu tamamen durdu ve kullanıcılar artık hiçbir işlem yapamıyor."
+    },
+    "sure_sn": 13.43,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"bellek\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"catalog-service\",\n  \"kanit\": \"2026-12-07 20:45:38 WARN [catalog-service] Heap usage 97% (1987MB/2048MB) ... 2026-12-07 20:45:44 ERROR [catalog-service] java.lang.OutOfMemoryError: Java heap space\",\n  \"olasi_neden\": \"Ürün indeksini yeniden oluştururken bellek kullanımı %97'ye ulaştı ve sistem, bu aşırı yüklemeyi tolere edemeyecek şekilde çöktü.\",\n  \"cozum\": [\n    \"Java Heap Space limitini artırın veya mevcut veriyi daha az hafıza gerektiren bir yapıya dönüştürün.\",\n    \"İndeks yeniden oluşturulma işlemini parçalara bölerek (chunking) yapın.\",\n    \"Yüksek yük anlarında otomatik ölçeklendirme (scaling) ayarlarını kontrol edin.\"\n  ],\n  \"ozet\": \"Sistem, ürün verilerini işlemek için çok fazla bellek kullandı ve dondu. Bu durum nedeniyle sunucu tamamen durdu ve kullanıcılar artık hiçbir işlem yapamıyor.\"\n}",
+        "sure_sn": 13.43,
+        "girdi_token": 811,
+        "cikti_token": 309,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G04",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "/mnt/backup",
+      "kanit": "2026-12-08 02:06:12 ERROR [backup] write /mnt/backup/db-20261208.dump: no space left on device",
+      "olasi_neden": "Yedekleme dosyası yazılırken disk tamamen dolmuş ve yedekleme işlemi başarısız kalmıştır.",
+      "cozum": [
+        "Disk kullanımı durumunu kontrol edin (df -h komutu ile).",
+        "Dolu alanları temizleyin veya daha fazla alan ekleyin.",
+        "Yedekleme stratejisini gözden geçirin ve arşivleme yapın."
+      ],
+      "ozet": "Sunucunuzdaki yedekleme klasörü tamamen dolmuştu, bu yüzden geceki yedekleme işlemi başarısız oldu ve veriler kaybolma riski taşıyor."
+    },
+    "sure_sn": 10.04,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"/mnt/backup\",\n  \"kanit\": \"2026-12-08 02:06:12 ERROR [backup] write /mnt/backup/db-20261208.dump: no space left on device\",\n  \"olasi_neden\": \"Yedekleme dosyası yazılırken disk tamamen dolmuş ve yedekleme işlemi başarısız kalmıştır.\",\n  \"cozum\": [\n    \"Disk kullanımı durumunu kontrol edin (df -h komutu ile).\",\n    \"Dolu alanları temizleyin veya daha fazla alan ekleyin.\",\n    \"Yedekleme stratejisini gözden geçirin ve arşivleme yapın.\"\n  ],\n  \"ozet\": \"Sunucunuzdaki yedekleme klasörü tamamen dolmuştu, bu yüzden geceki yedekleme işlemi başarısız oldu ve veriler kaybolma riski taşıyor.\"\n}",
+        "sure_sn": 10.04,
+        "girdi_token": 776,
+        "cikti_token": 241,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G05",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "kimlik",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2",
+      "olasi_neden": "Bir IP adresinden SSH üzerinden başarısız giriş denemeleri yapıldı ve fail2ban tarafından geçici olarak banlandı.",
+      "cozum": [
+        "Banlanmış IP adresini (fail2ban logundan) tespit edin.",
+        "Güvenlik duvarında veya fail2ban konfigürasyonunda bu IP'yi kalıcı olarak engelleme veya IP bazlı filtreleme kuralları ekleyin.",
+        "SSH sunucusunun güvenlik ayarlarını gözden geçirin (örneğin root'a SSH erişimi)."
+      ],
+      "ozet": "Sunucuya yapılan başarısız şifre giriş denemeleri tespit edildi ve sistem otomatik olarak bu IP adresini engelledi. Bu durum, sunucu performansını etkilemedi ancak güvenlik açıklarına karşı önlem alınması gerekir."
+    },
+    "sure_sn": 14.07,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"kimlik\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2\",\n  \"olasi_neden\": \"Bir IP adresinden SSH üzerinden başarısız giriş denemeleri yapıldı ve fail2ban tarafından geçici olarak banlandı.\",\n  \"cozum\": [\n    \"Banlanmış IP adresini (fail2ban logundan) tespit edin.\",\n    \"Güvenlik duvarında veya fail2ban konfigürasyonunda bu IP'yi kalıcı olarak engelleme veya IP bazlı filtreleme kuralları ekleyin.\",\n    \"SSH sunucusunun güvenlik ayarlarını gözden geçirin (örneğin root'a SSH erişimi).\"\n  ],\n  \"ozet\": \"Sunucuya yapılan başarısız şifre giriş denemeleri tespit edildi ve sistem otomatik olarak bu IP adresini engelledi. Bu durum, sunucu performansını etkilemedi ancak güvenlik açıklarına karşı önlem alınması gerekir.\"\n}",
+        "sure_sn": 14.07,
+        "girdi_token": 793,
+        "cikti_token": 271,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G06",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "yuksek",
+      "bilesen": null,
+      "kanit": "Dec 10 16:05:20 srv1 nginx[3301]: [emerg] unknown directive \"proxy_passs\" in /etc/nginx/sites-enabled/shop.conf:24",
+      "olasi_neden": "Nginh konfigürasyon dosyasında 'proxy_pass' yazılmış ancak eklenmesi gereken 'proxy_passs' (ekart) olarak yanlış yazılmış. Bu hata sunucunun başlatılmasını engelledi.",
+      "cozum": [
+        "shop.conf dosyasını düzenleyerek 'proxy_passs' ifadesini 'proxy_pass' olarak düzeltin.",
+        "Düzeltilen konfigürasyonu tekrar Nginx'e yükleyin (nginx -t komutu ile doğrulayın).",
+        "Nginx servisini yeniden başlatın."
+      ],
+      "ozet": "Mağaza web sitesi sunucusu, ayar dosyasındaki yanlış yazılmış bir kelime nedeniyle hiç başlamadı ve şu an çalışmıyor. Bu hatayı düzeltip sunucuyu yeniden başlattığınızda site erişilebilir olacak."
+    },
+    "sure_sn": 11.91,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"yapilandirma\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": null,\n  \"kanit\": \"Dec 10 16:05:20 srv1 nginx[3301]: [emerg] unknown directive \\\"proxy_passs\\\" in /etc/nginx/sites-enabled/shop.conf:24\",\n  \"olasi_neden\": \"Nginh konfigürasyon dosyasında 'proxy_pass' yazılmış ancak eklenmesi gereken 'proxy_passs' (ekart) olarak yanlış yazılmış. Bu hata sunucunun başlatılmasını engelledi.\",\n  \"cozum\": [\n    \"shop.conf dosyasını düzenleyerek 'proxy_passs' ifadesini 'proxy_pass' olarak düzeltin.\",\n    \"Düzeltilen konfigürasyonu tekrar Nginx'e yükleyin (nginx -t komutu ile doğrulayın).\",\n    \"Nginx servisini yeniden başlatın.\"\n  ],\n  \"ozet\": \"Mağaza web sitesi sunucusu, ayar dosyasındaki yanlış yazılmış bir kelime nedeniyle hiç başlamadı ve şu an çalışmıyor. Bu hatayı düzeltip sunucuyu yeniden başlattığınızda site erişilebilir olacak.\"\n}",
+        "sure_sn": 11.91,
+        "girdi_token": 740,
+        "cikti_token": 286,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G07",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "sorun_yok",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "Logda herhangi bir hata (ERROR), uyarı (WARN) veya başarısız istek (4xx/5xx) bulunmamaktadır; tüm işlemler başarılıdır.",
+      "olasi_neden": "Sistem normal çalışıyor ve herhangi bir arıza belirtileri yoktur. Loglar başarıyla tamamlanmıştır.",
+      "cozum": [
+        "Güncel sunucu durumunu kontrol edin.",
+        "Kullanıcıdan soru sorma."
+      ],
+      "ozet": "Sistem şu an sorunsuz çalışıyor, loglarda herhangi bir hata veya uyarı bulunmamaktadır. İşlemler başarıyla tamamlandı."
+    },
+    "sure_sn": 7.92,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"sorun_yok\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"Logda herhangi bir hata (ERROR), uyarı (WARN) veya başarısız istek (4xx/5xx) bulunmamaktadır; tüm işlemler başarılıdır.\",\n  \"olasi_neden\": \"Sistem normal çalışıyor ve herhangi bir arıza belirtileri yoktur. Loglar başarıyla tamamlanmıştır.\",\n  \"cozum\": [\n    \"Güncel sunucu durumunu kontrol edin.\",\n    \"Kullanıcıdan soru sorma.\"\n  ],\n  \"ozet\": \"Sistem şu an sorunsuz çalışıyor, loglarda herhangi bir hata veya uyarı bulunmamaktadır. İşlemler başarıyla tamamlandı.\"\n}",
+        "sure_sn": 7.92,
+        "girdi_token": 762,
+        "cikti_token": 190,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G08",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "belirsiz",
+      "ciddiyet": "orta",
+      "bilesen": null,
+      "kanit": "2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91",
+      "olasi_neden": "Sunucu içindeki bir kod hatası veya beklenmedik durum (internal error) oluştu. Logda arızanın nedenini açıklayan detaylı izleme (trace) bilgisi bulunmamaktadır.",
+      "cozum": [
+        "Trace ID'yi (7f3a91) kullanarak sunucunun loglama sistemine erişin ve hata detaylarını inceleyin.",
+        "Eğer trace bilgisi yoksa, ilgili kod bloğunu manuel olarak kontrol edin.",
+        "Hata düzelene kadar /invoices endpoint'ini geçici olarak devre dışı bırakın."
+      ],
+      "ozet": "Sistem genel olarak çalışıyor ancak 'fatura' (invoices) sayfasını açarken anlık bir hata veriyor. Bu hatanın tam nedenini loglarda göremiyorum, detaylı izleme kayıtlarına bakarak öğrenmek gerekir."
+    },
+    "sure_sn": 11.55,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"belirsiz\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91\",\n  \"olasi_neden\": \"Sunucu içindeki bir kod hatası veya beklenmedik durum (internal error) oluştu. Logda arızanın nedenini açıklayan detaylı izleme (trace) bilgisi bulunmamaktadır.\",\n  \"cozum\": [\n    \"Trace ID'yi (7f3a91) kullanarak sunucunun loglama sistemine erişin ve hata detaylarını inceleyin.\",\n    \"Eğer trace bilgisi yoksa, ilgili kod bloğunu manuel olarak kontrol edin.\",\n    \"Hata düzelene kadar /invoices endpoint'ini geçici olarak devre dışı bırakın.\"\n  ],\n  \"ozet\": \"Sistem genel olarak çalışıyor ancak 'fatura' (invoices) sayfasını açarken anlık bir hata veriyor. Bu hatanın tam nedenini loglarda göremiyorum, detaylı izleme kayıtlarına bakarak öğrenmek gerekir.\"\n}",
+        "sure_sn": 11.55,
+        "girdi_token": 765,
+        "cikti_token": 282,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G09",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "/var/lib/postgresql",
+      "kanit": "2026-12-13 22:14:31 ERROR [postgres] could not write to file \"pg_wal/xlogtemp.88\": No space left on device",
+      "olasi_neden": "Veritabanı disk alanı tükendiği için WAL loglarını yazamıyor ve sunucuyu kapatıyor; bu durum tüm servislerin (orders-api, web) veritabanına bağlanamamasına neden oluyor.",
+      "cozum": [
+        "Dolu disk alanını kontrol edin ve gereksiz dosyaları silin veya arşivleyin.",
+        "Veritabanı yedeklemesini yapın ve disk alanını genişletin.",
+        "Sunucuyu yeniden başlatın (disk doluluğu düzeleneceği için)."
+      ],
+      "ozet": "Sunucunuzun diski tamamen dolduğu için veritabanı çalışamaz hale geldi. Bu yüzden sipariş, ürün ve giriş gibi tüm servisler artık çalışmıyor."
+    },
+    "sure_sn": 10.51,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"/var/lib/postgresql\",\n  \"kanit\": \"2026-12-13 22:14:31 ERROR [postgres] could not write to file \\\"pg_wal/xlogtemp.88\\\": No space left on device\",\n  \"olasi_neden\": \"Veritabanı disk alanı tükendiği için WAL loglarını yazamıyor ve sunucuyu kapatıyor; bu durum tüm servislerin (orders-api, web) veritabanına bağlanamamasına neden oluyor.\",\n  \"cozum\": [\n    \"Dolu disk alanını kontrol edin ve gereksiz dosyaları silin veya arşivleyin.\",\n    \"Veritabanı yedeklemesini yapın ve disk alanını genişletin.\",\n    \"Sunucuyu yeniden başlatın (disk doluluğu düzeleneceği için).\"\n  ],\n  \"ozet\": \"Sunucunuzun diski tamamen dolduğu için veritabanı çalışamaz hale geldi. Bu yüzden sipariş, ürün ve giriş gibi tüm servisler artık çalışmıyor.\"\n}",
+        "sure_sn": 10.51,
+        "girdi_token": 796,
+        "cikti_token": 269,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v2",
+    "id": "G10",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "orta",
+      "bilesen": null,
+      "kanit": "2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out",
+      "olasi_neden": "Kargo API'sine erişim zaman aşımı hatası alınıyor ve bu durum takip sayfası için 504 hatasına neden oluyor.",
+      "cozum": [
+        "cargo-api.example.com sunucusunun durumu kontrol edilsin.",
+        "Zamanlayıcı (timeout) değerleri optimize edilsin.",
+        "Alternatif kargo sağlayıcısı veya yedek API bağlantısı test edilsin."
+      ],
+      "ozet": "Kargo takip sayfası çalışırken dışarıdaki bir servise bağlanamıyor ve kullanıcıya hata veriyor. Ana sistem durmuyor, sadece bu özellik etkilenmiş."
+    },
+    "sure_sn": 9.42,
+    "cagrilar": [
+      {
+        "prompt": "v2_rol_ve_kurallar.md",
+        "metin": "{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out\",\n  \"olasi_neden\": \"Kargo API'sine erişim zaman aşımı hatası alınıyor ve bu durum takip sayfası için 504 hatasına neden oluyor.\",\n  \"cozum\": [\n    \"cargo-api.example.com sunucusunun durumu kontrol edilsin.\",\n    \"Zamanlayıcı (timeout) değerleri optimize edilsin.\",\n    \"Alternatif kargo sağlayıcısı veya yedek API bağlantısı test edilsin.\"\n  ],\n  \"ozet\": \"Kargo takip sayfası çalışırken dışarıdaki bir servise bağlanamıyor ve kullanıcıya hata veriyor. Ana sistem durmuyor, sadece bu özellik etkilenmiş.\"\n}",
+        "sure_sn": 9.42,
+        "girdi_token": 831,
+        "cikti_token": 225,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G01",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "veritabani",
+      "ciddiyet": "yuksek",
+      "bilesen": "db-pool",
+      "kanit": "2026-12-05 14:02:45 ERROR [db-pool] Timeout: no free connection after 30000ms",
+      "olasi_neden": "Veritabanı bağlantı havuzu tüm bağlantıları kullandığı için yeni istekler bekletiyor ve zaman aşımı nedeniyle hata veriyor.",
+      "cozum": [
+        "db-pool ayarlarında maksimum aktif bağlantı sayısını (max_connections) artırın veya mevcut bağlantıları kapatıp yeniden başlatın.",
+        "Veritabanı sorgularının yavaş çalışıp havuzu doldurduğunu kontrol edin.",
+        "Sistem yükünü düşürmek için geçici olarak bazı istekleri sınırlayın."
+      ],
+      "ozet": "Web sunucusu veritabanına bağlanamıyor çünkü tüm bağlantıların kullanılmasıyla havuz doldu. Bu durum sipariş, ürün ve ödeme işlemlerinin başarısız olmasına neden oluyor."
+    },
+    "sure_sn": 19.79,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"veritabani\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"db-pool\",\n  \"kanit\": \"2026-12-05 14:02:45 ERROR [db-pool] Timeout: no free connection after 30000ms\",\n  \"olasi_neden\": \"Veritabanı bağlantı havuzu tüm bağlantıları kullandığı için yeni istekler bekletiyor ve zaman aşımı nedeniyle hata veriyor.\",\n  \"cozum\": [\n    \"db-pool ayarlarında maksimum aktif bağlantı sayısını (max_connections) artırın veya mevcut bağlantıları kapatıp yeniden başlatın.\",\n    \"Veritabanı sorgularının yavaş çalışıp havuzu doldurduğunu kontrol edin.\",\n    \"Sistem yükünü düşürmek için geçici olarak bazı istekleri sınırlayın.\"\n  ],\n  \"ozet\": \"Web sunucusu veritabanına bağlanamıyor çünkü tüm bağlantıların kullanılmasıyla havuz doldu. Bu durum sipariş, ürün ve ödeme işlemlerinin başarısız olmasına neden oluyor.\"\n}",
+        "sure_sn": 19.79,
+        "girdi_token": 2167,
+        "cikti_token": 268,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G02",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "orta",
+      "bilesen": "mail-service",
+      "kanit": "2026-12-06 11:20:32 ERROR [mail-service] connect to smtp.example.com:587 timed out after 30s",
+      "olasi_neden": "Mail servisi, SMTP sunucusuna bağlanırken zaman aşımı hatası veriyor ve bekleyen e-postalar artıyor.",
+      "cozum": [
+        "SMTP sunucusunun (smtp.example.com) erişilebilirliğini kontrol edin.",
+        "mail-service'in bağlantı ayarlarını (DNS, port) gözden geçirin.",
+        "E-posta kuyusundaki mesajların durumunu inceleyin."
+      ],
+      "ozet": "Yeni kayıt olan kullanıcılar için gönderilen hoşgeldin e-postaları zaman aşımı hatasıyla başarısız oluyor. Kullanıcı etkileşimi devam ediyor ancak e-postalar gitmiyor."
+    },
+    "sure_sn": 17.33,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": \"mail-service\",\n  \"kanit\": \"2026-12-06 11:20:32 ERROR [mail-service] connect to smtp.example.com:587 timed out after 30s\",\n  \"olasi_neden\": \"Mail servisi, SMTP sunucusuna bağlanırken zaman aşımı hatası veriyor ve bekleyen e-postalar artıyor.\",\n  \"cozum\": [\n    \"SMTP sunucusunun (smtp.example.com) erişilebilirliğini kontrol edin.\",\n    \"mail-service'in bağlantı ayarlarını (DNS, port) gözden geçirin.\",\n    \"E-posta kuyusundaki mesajların durumunu inceleyin.\"\n  ],\n  \"ozet\": \"Yeni kayıt olan kullanıcılar için gönderilen hoşgeldin e-postaları zaman aşımı hatasıyla başarısız oluyor. Kullanıcı etkileşimi devam ediyor ancak e-postalar gitmiyor.\"\n}",
+        "sure_sn": 17.33,
+        "girdi_token": 2123,
+        "cikti_token": 233,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G03",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "bellek",
+      "ciddiyet": "yuksek",
+      "bilesen": "catalog-service",
+      "kanit": "2026-12-07 20:45:44 ERROR [catalog-service] java.lang.OutOfMemoryError: Java heap space",
+      "olasi_neden": "Ürün indeksini yeniden oluştururken bellek kullanımı %97'ye ulaştı ve sistem, bu aşırı tüketim nedeniyle tamamen çöktü.",
+      "cozum": [
+        "catalog-service'in maksimum bellek limitini (Xmx) artırın veya bellek kullanımını optimize edin.",
+        "Hata aldığında servisi yeniden başlatın.",
+        "Yüksek yük dönemlerinde indeks oluşturma işlemlerini devre dışı bırakmayı değerlendirin."
+      ],
+      "ozet": "Ürün veritabanının indeksini oluştururken sistem aşırı yorgunlukla çöktü. Bu yüzden ürün listesi ve arama sayfaları şu anda erişilemiyor."
+    },
+    "sure_sn": 18.79,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"bellek\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"catalog-service\",\n  \"kanit\": \"2026-12-07 20:45:44 ERROR [catalog-service] java.lang.OutOfMemoryError: Java heap space\",\n  \"olasi_neden\": \"Ürün indeksini yeniden oluştururken bellek kullanımı %97'ye ulaştı ve sistem, bu aşırı tüketim nedeniyle tamamen çöktü.\",\n  \"cozum\": [\n    \"catalog-service'in maksimum bellek limitini (Xmx) artırın veya bellek kullanımını optimize edin.\",\n    \"Hata aldığında servisi yeniden başlatın.\",\n    \"Yüksek yük dönemlerinde indeks oluşturma işlemlerini devre dışı bırakmayı değerlendirin.\"\n  ],\n  \"ozet\": \"Ürün veritabanının indeksini oluştururken sistem aşırı yorgunlukla çöktü. Bu yüzden ürün listesi ve arama sayfaları şu anda erişilemiyor.\"\n}",
+        "sure_sn": 18.79,
+        "girdi_token": 2155,
+        "cikti_token": 244,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G04",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "/mnt/backup",
+      "kanit": "2026-12-08 02:06:12 ERROR [backup] write /mnt/backup/db-20261208.dump: no space left on device",
+      "olasi_neden": "Yedekleme dosyası yazılırken disk tamamen dolmuş ve yedekleme işlemi başarısız olmuştur.",
+      "cozum": [
+        "/mnt/backup dizinine ait disk kullanımı durumunu kontrol edin.",
+        "Dolu dosyaları temizleyerek veya yeni alan ekleyerek boşluk açın.",
+        "Yedekleme işlemini tekrar başlatın."
+      ],
+      "ozet": "Gecesi yapılan yedekleme işlemi disk tamamen dolması yüzünden başarısız oldu. Bu durum veritabanı yedeğinin kaybolma riskini artırır ancak şu anki web servisleri çalışıyor."
+    },
+    "sure_sn": 18.02,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"/mnt/backup\",\n  \"kanit\": \"2026-12-08 02:06:12 ERROR [backup] write /mnt/backup/db-20261208.dump: no space left on device\",\n  \"olasi_neden\": \"Yedekleme dosyası yazılırken disk tamamen dolmuş ve yedekleme işlemi başarısız olmuştur.\",\n  \"cozum\": [\n    \"/mnt/backup dizinine ait disk kullanımı durumunu kontrol edin.\",\n    \"Dolu dosyaları temizleyerek veya yeni alan ekleyerek boşluk açın.\",\n    \"Yedekleme işlemini tekrar başlatın.\"\n  ],\n  \"ozet\": \"Gecesi yapılan yedekleme işlemi disk tamamen dolması yüzünden başarısız oldu. Bu durum veritabanı yedeğinin kaybolma riskini artırır ancak şu anki web servisleri çalışıyor.\"\n}",
+        "sure_sn": 18.02,
+        "girdi_token": 2120,
+        "cikti_token": 245,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G05",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "kimlik",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2",
+      "olasi_neden": "Bir IP adresi tarafından kök kullanıcı ve admin kullanıcısı için başarısız şifre giriş denemeleri yapıldı, fail2ban bu saldırıyı engelledi.",
+      "cozum": [
+        "Saldırgan IP adresini (IP_1) güvenlik listesinde kalıcı olarak engelleyin.",
+        "SSH sunucusu loglarını tekrar kontrol ederek başka bir hata olup olmadığını doğrulayın.",
+        "Güvenlik duvarı kurallarını gözden geçirin."
+      ],
+      "ozet": "Sunucuya yapılan şüpheli giriş denemeleri fail2ban tarafından engellendi. Sunucu çalışıyor ve kullanıcılar erişebilir."
+    },
+    "sure_sn": 17.95,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"kimlik\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2\",\n  \"olasi_neden\": \"Bir IP adresi tarafından kök kullanıcı ve admin kullanıcısı için başarısız şifre giriş denemeleri yapıldı, fail2ban bu saldırıyı engelledi.\",\n  \"cozum\": [\n    \"Saldırgan IP adresini (IP_1) güvenlik listesinde kalıcı olarak engelleyin.\",\n    \"SSH sunucusu loglarını tekrar kontrol ederek başka bir hata olup olmadığını doğrulayın.\",\n    \"Güvenlik duvarı kurallarını gözden geçirin.\"\n  ],\n  \"ozet\": \"Sunucuya yapılan şüpheli giriş denemeleri fail2ban tarafından engellendi. Sunucu çalışıyor ve kullanıcılar erişebilir.\"\n}",
+        "sure_sn": 17.95,
+        "girdi_token": 2137,
+        "cikti_token": 243,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G06",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "yuksek",
+      "bilesen": "nginx",
+      "kanit": "Dec 10 16:05:20 srv1 nginx[3301]: [emerg] unknown directive \"proxy_passs\" in /etc/nginx/sites-enabled/shop.conf:24",
+      "olasi_neden": "Ayar dosyasında 'proxy_pass' yazılmış ancak sistemin bunu tanımadığı 'proxy_passs' (ek 's' ile) hatası nedeniyle nginx sunucusu başlatılamadı.",
+      "cozum": [
+        "/etc/nginx/sites-enabled/shop.conf dosyasındaki proxy_passs yazısını proxy_pass olarak düzeltin.",
+        "Ayar dosyasını tekrar test edin ve nginx servisini yeniden başlatın.",
+        "Shop sayfasının erişilebilirliğini kontrol edin."
+      ],
+      "ozet": "Mağaza sunucusunun ayar dosyasında yanlış bir yazım hatası nedeniyle çalışamıyor. Bu hata düzeltilip sunucu yeniden başlatıldığında sorun çözülecek."
+    },
+    "sure_sn": 18.21,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"yapilandirma\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"nginx\",\n  \"kanit\": \"Dec 10 16:05:20 srv1 nginx[3301]: [emerg] unknown directive \\\"proxy_passs\\\" in /etc/nginx/sites-enabled/shop.conf:24\",\n  \"olasi_neden\": \"Ayar dosyasında 'proxy_pass' yazılmış ancak sistemin bunu tanımadığı 'proxy_passs' (ek 's' ile) hatası nedeniyle nginx sunucusu başlatılamadı.\",\n  \"cozum\": [\n    \"/etc/nginx/sites-enabled/shop.conf dosyasındaki proxy_passs yazısını proxy_pass olarak düzeltin.\",\n    \"Ayar dosyasını tekrar test edin ve nginx servisini yeniden başlatın.\",\n    \"Shop sayfasının erişilebilirliğini kontrol edin.\"\n  ],\n  \"ozet\": \"Mağaza sunucusunun ayar dosyasında yanlış bir yazım hatası nedeniyle çalışamıyor. Bu hata düzeltilip sunucu yeniden başlatıldığında sorun çözülecek.\"\n}",
+        "sure_sn": 18.21,
+        "girdi_token": 2084,
+        "cikti_token": 257,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G07",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": false,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "2026-12-11 10:00:08 WARN [web] Option \"legacyRouter\" is deprecated and will be removed in version 7",
+      "olasi_neden": "Eski bir rotalama seçeneği uyarı veriyor ama bu uyarının nedenine dair logda açık bir hata yok.",
+      "cozum": [
+        "LegacyRouter ayarını yeni rotalama mekanizmasına güncelleyin.",
+        "Sürüm 7'de bu seçeneğin kaldırılacağını doğrulayın."
+      ],
+      "ozet": "Uygulama çalışıyor ve sorunsuz çalışıyor. Sadece eski bir ayar için uyarı aldınız, bu şu an sorun yaratmıyor."
+    },
+    "sure_sn": 15.81,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"yapilandirma\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-11 10:00:08 WARN [web] Option \\\"legacyRouter\\\" is deprecated and will be removed in version 7\",\n  \"olasi_neden\": \"Eski bir rotalama seçeneği uyarı veriyor ama bu uyarının nedenine dair logda açık bir hata yok.\",\n  \"cozum\": [\n    \"LegacyRouter ayarını yeni rotalama mekanizmasına güncelleyin.\",\n    \"Sürüm 7'de bu seçeneğin kaldırılacağını doğrulayın.\"\n  ],\n  \"ozet\": \"Uygulama çalışıyor ve sorunsuz çalışıyor. Sadece eski bir ayar için uyarı aldınız, bu şu an sorun yaratmıyor.\"\n}",
+        "sure_sn": 15.81,
+        "girdi_token": 2106,
+        "cikti_token": 213,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G08",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "belirsiz",
+      "ciddiyet": "orta",
+      "bilesen": null,
+      "kanit": "2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91",
+      "olasi_neden": "Sunucu /invoices endpoint'inde bir hata veriyor ancak logda hatanın nedenini açıklayan detay yok.",
+      "cozum": [
+        "trace 7f3a91 numaralı log dosyasını inceleyin.",
+        "/invoices endpoint'ine yönelik testleri tekrar yapın."
+      ],
+      "ozet": "Fatura sayfası açılırken sunucu hata veriyor ama nedeninin logda belirtilmediği biliniyor. Diğer sayfalar normal çalışıyor."
+    },
+    "sure_sn": 17.62,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"belirsiz\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91\",\n  \"olasi_neden\": \"Sunucu /invoices endpoint'inde bir hata veriyor ancak logda hatanın nedenini açıklayan detay yok.\",\n  \"cozum\": [\n    \"trace 7f3a91 numaralı log dosyasını inceleyin.\",\n    \"/invoices endpoint'ine yönelik testleri tekrar yapın.\"\n  ],\n  \"ozet\": \"Fatura sayfası açılırken sunucu hata veriyor ama nedeninin logda belirtilmediği biliniyor. Diğer sayfalar normal çalışıyor.\"\n}",
+        "sure_sn": 17.62,
+        "girdi_token": 2109,
+        "cikti_token": 197,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G09",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "pg_wal/xlogtemp.88",
+      "kanit": "2026-12-13 22:14:31 ERROR [postgres] could not write to file \"pg_wal/xlogtemp.88\": No space left on device",
+      "olasi_neden": "Veritabanı disk alanının tükendiği için WAL dosyasını yazamıyor ve kendini kapatmış; bu da tüm servislerin veritabanına bağlanamamasına neden oldu.",
+      "cozum": [
+        "PostgreSQL sunucusundaki disk kullanımını kontrol edin ve boş alan açın.",
+        "Veritabanı yedeklemesini (backup) yapın.",
+        "Veritabanı sunucusunu yeniden başlatın."
+      ],
+      "ozet": "Veritabanının disk alanı dolduğu için veritabanı çalışamaz hale geldi ve tüm web servisleri hata verdi. Acilen boş alan açılmalı veya yedek alınmalıdır."
+    },
+    "sure_sn": 17.67,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"pg_wal/xlogtemp.88\",\n  \"kanit\": \"2026-12-13 22:14:31 ERROR [postgres] could not write to file \\\"pg_wal/xlogtemp.88\\\": No space left on device\",\n  \"olasi_neden\": \"Veritabanı disk alanının tükendiği için WAL dosyasını yazamıyor ve kendini kapatmış; bu da tüm servislerin veritabanına bağlanamamasına neden oldu.\",\n  \"cozum\": [\n    \"PostgreSQL sunucusundaki disk kullanımını kontrol edin ve boş alan açın.\",\n    \"Veritabanı yedeklemesini (backup) yapın.\",\n    \"Veritabanı sunucusunu yeniden başlatın.\"\n  ],\n  \"ozet\": \"Veritabanının disk alanı dolduğu için veritabanı çalışamaz hale geldi ve tüm web servisleri hata verdi. Acilen boş alan açılmalı veya yedek alınmalıdır.\"\n}",
+        "sure_sn": 17.67,
+        "girdi_token": 2140,
+        "cikti_token": 256,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v3",
+    "id": "G10",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "orta",
+      "bilesen": "shipping-client",
+      "kanit": "2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out",
+      "olasi_neden": "Kargo takip servisine erişim zaman aşımı hatasıyla gerçekleşmiyor ve bu durum takip sayfası için 504 hatasına neden oluyor.",
+      "cozum": [
+        "cargo-api.example.com sunucusunun durumunu kontrol edin.",
+        "Zaman aşımı süresini artırın veya alternatif bir kargo servisi kullanın.",
+        "Takip sayfasının tekrar çalışıp çalışmadığını test edin."
+      ],
+      "ozet": "Kargo takip sayfası, dışarıdaki kargo servisine ulaşamaması nedeniyle açılmıyor. Sipariş ve ödeme işlemleri normal çalışıyor."
+    },
+    "sure_sn": 17.28,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": \"shipping-client\",\n  \"kanit\": \"2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out\",\n  \"olasi_neden\": \"Kargo takip servisine erişim zaman aşımı hatasıyla gerçekleşmiyor ve bu durum takip sayfası için 504 hatasına neden oluyor.\",\n  \"cozum\": [\n    \"cargo-api.example.com sunucusunun durumunu kontrol edin.\",\n    \"Zaman aşımı süresini artırın veya alternatif bir kargo servisi kullanın.\",\n    \"Takip sayfasının tekrar çalışıp çalışmadığını test edin.\"\n  ],\n  \"ozet\": \"Kargo takip sayfası, dışarıdaki kargo servisine ulaşamaması nedeniyle açılmıyor. Sipariş ve ödeme işlemleri normal çalışıyor.\"\n}",
+        "sure_sn": 17.28,
+        "girdi_token": 2175,
+        "cikti_token": 222,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G01",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "veritabani",
+      "ciddiyet": "yuksek",
+      "bilesen": "db-pool",
+      "kanit": "2026-12-05 14:02:45 ERROR [db-pool] Timeout: no free connection after 30000ms",
+      "olasi_neden": "Veritabanı bağlantı havuzu tüm aktif bağlantıları kullandığı için yeni istekleri bekletememiş ve zaman aşımı hatası vermiştir.",
+      "cozum": [
+        "Veritabanı sorgu performansını ve yükünü kontrol edin.",
+        "db-pool ayarlarını (max_connections) artırın veya mevcut bağlantıları kapatın.",
+        "Hata sonrası tekrar denenen isteklerin başarısını test edin."
+      ],
+      "ozet": "Web sunucusu veritabanına bağlanamıyor çünkü tüm bağlantıların kullanıldığı bir durum oluştu. Bu yüzden sipariş, ürün ve ödeme sayfaları şu anda açılmıyor."
+    },
+    "sure_sn": 17.67,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"veritabani\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"db-pool\",\n  \"kanit\": \"2026-12-05 14:02:45 ERROR [db-pool] Timeout: no free connection after 30000ms\",\n  \"olasi_neden\": \"Veritabanı bağlantı havuzu tüm aktif bağlantıları kullandığı için yeni istekleri bekletememiş ve zaman aşımı hatası vermiştir.\",\n  \"cozum\": [\n    \"Veritabanı sorgu performansını ve yükünü kontrol edin.\",\n    \"db-pool ayarlarını (max_connections) artırın veya mevcut bağlantıları kapatın.\",\n    \"Hata sonrası tekrar denenen isteklerin başarısını test edin.\"\n  ],\n  \"ozet\": \"Web sunucusu veritabanına bağlanamıyor çünkü tüm bağlantıların kullanıldığı bir durum oluştu. Bu yüzden sipariş, ürün ve ödeme sayfaları şu anda açılmıyor.\"\n}",
+        "sure_sn": 17.67,
+        "girdi_token": 2167,
+        "cikti_token": 240,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G02",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "orta",
+      "bilesen": "mail-service",
+      "kanit": "2026-12-06 11:20:32 ERROR [mail-service] connect to smtp.example.com:587 timed out after 30s",
+      "olasi_neden": "Mail servisi, SMTP sunucusuna bağlanırken zaman aşımı hatası veriyor ve bekleyen e-postalar artıyor.",
+      "cozum": [
+        "SMTP sunucusunun (smtp.example.com) erişilebilirliğini kontrol edin.",
+        "mail-service'in bağlantı ayarlarını (DNS, port) gözden geçirin.",
+        "E-posta kuyusundaki mesajların durumunu inceleyin."
+      ],
+      "ozet": "Yeni kayıt olan kullanıcılar için gönderilen hoşgeldin e-postaları zaman aşımı hatasıyla başarısız oluyor. Kullanıcı etkileşimi devam ediyor ancak e-postalar gitmiyor."
+    },
+    "sure_sn": 19.07,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": \"mail-service\",\n  \"kanit\": \"2026-12-06 11:20:32 ERROR [mail-service] connect to smtp.example.com:587 timed out after 30s\",\n  \"olasi_neden\": \"Mail servisi, SMTP sunucusuna bağlanırken zaman aşımı hatası veriyor ve bekleyen e-postalar artıyor.\",\n  \"cozum\": [\n    \"SMTP sunucusunun (smtp.example.com) erişilebilirliğini kontrol edin.\",\n    \"mail-service'in bağlantı ayarlarını (DNS, port) gözden geçirin.\",\n    \"E-posta kuyusundaki mesajların durumunu inceleyin.\"\n  ],\n  \"ozet\": \"Yeni kayıt olan kullanıcılar için gönderilen hoşgeldin e-postaları zaman aşımı hatasıyla başarısız oluyor. Kullanıcı etkileşimi devam ediyor ancak e-postalar gitmiyor.\"\n}",
+        "sure_sn": 19.07,
+        "girdi_token": 2123,
+        "cikti_token": 233,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G03",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "bellek",
+      "ciddiyet": "yuksek",
+      "bilesen": "catalog-service",
+      "kanit": "2026-12-07 20:45:44 ERROR [catalog-service] java.lang.OutOfMemoryError: Java heap space",
+      "olasi_neden": "Ürün indeksini yeniden oluştururken bellek kullanımı %97'ye ulaştı ve sistem, bu aşırı tüketim nedeniyle tamamen çöktü.",
+      "cozum": [
+        "catalog-service'in maksimum bellek limitini (Xmx) artırın veya bellek kullanımını optimize edin.",
+        "Hata aldığında servisi yeniden başlatın.",
+        "Yüksek yük dönemlerinde indeks oluşturma işlemlerini devre dışı bırakmayı değerlendirin."
+      ],
+      "ozet": "Ürün veritabanının indeksini oluştururken sistem aşırı yorgunlukla çöktü. Bu yüzden ürün listesi ve arama sayfaları şu anda erişilemiyor."
+    },
+    "sure_sn": 17.9,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"bellek\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"catalog-service\",\n  \"kanit\": \"2026-12-07 20:45:44 ERROR [catalog-service] java.lang.OutOfMemoryError: Java heap space\",\n  \"olasi_neden\": \"Ürün indeksini yeniden oluştururken bellek kullanımı %97'ye ulaştı ve sistem, bu aşırı tüketim nedeniyle tamamen çöktü.\",\n  \"cozum\": [\n    \"catalog-service'in maksimum bellek limitini (Xmx) artırın veya bellek kullanımını optimize edin.\",\n    \"Hata aldığında servisi yeniden başlatın.\",\n    \"Yüksek yük dönemlerinde indeks oluşturma işlemlerini devre dışı bırakmayı değerlendirin.\"\n  ],\n  \"ozet\": \"Ürün veritabanının indeksini oluştururken sistem aşırı yorgunlukla çöktü. Bu yüzden ürün listesi ve arama sayfaları şu anda erişilemiyor.\"\n}",
+        "sure_sn": 17.9,
+        "girdi_token": 2155,
+        "cikti_token": 244,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G04",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "/mnt/backup",
+      "kanit": "2026-12-08 02:06:12 ERROR [backup] write /mnt/backup/db-20261208.dump: no space left on device",
+      "olasi_neden": "Yedekleme dosyası yazılırken disk tamamen dolmuş ve yedekleme işlemi başarısız olmuştur.",
+      "cozum": [
+        "/mnt/backup dizinine ait disk kullanımı durumunu kontrol edin.",
+        "Dolu dosyaları temizleyerek veya yeni alan ekleyerek boşluk açın.",
+        "Yedekleme işlemini tekrar başlatın."
+      ],
+      "ozet": "Gecesi yapılan yedekleme işlemi disk tamamen dolması yüzünden başarısız oldu. Bu durum veritabanı yedeğinin kaybolma riskini artırır ancak şu anki web servisleri çalışıyor."
+    },
+    "sure_sn": 17.25,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"/mnt/backup\",\n  \"kanit\": \"2026-12-08 02:06:12 ERROR [backup] write /mnt/backup/db-20261208.dump: no space left on device\",\n  \"olasi_neden\": \"Yedekleme dosyası yazılırken disk tamamen dolmuş ve yedekleme işlemi başarısız olmuştur.\",\n  \"cozum\": [\n    \"/mnt/backup dizinine ait disk kullanımı durumunu kontrol edin.\",\n    \"Dolu dosyaları temizleyerek veya yeni alan ekleyerek boşluk açın.\",\n    \"Yedekleme işlemini tekrar başlatın.\"\n  ],\n  \"ozet\": \"Gecesi yapılan yedekleme işlemi disk tamamen dolması yüzünden başarısız oldu. Bu durum veritabanı yedeğinin kaybolma riskini artırır ancak şu anki web servisleri çalışıyor.\"\n}",
+        "sure_sn": 17.25,
+        "girdi_token": 2120,
+        "cikti_token": 245,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G05",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "kimlik",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2",
+      "olasi_neden": "Bir IP adresi tarafından kök kullanıcı ve admin kullanıcısı için başarısız şifre giriş denemeleri yapıldı, fail2ban bu saldırıyı engelledi.",
+      "cozum": [
+        "Saldırgan IP adresini (IP_1) güvenlik listesinde kalıcı olarak engelleyin.",
+        "SSH sunucusu loglarını tekrar kontrol ederek başka bir hata olup olmadığını doğrulayın.",
+        "Güvenlik duvarı kurallarını gözden geçirin."
+      ],
+      "ozet": "Sunucuya yapılan şüpheli giriş denemeleri fail2ban tarafından engellendi. Sunucu çalışıyor ve kullanıcılar erişebilir."
+    },
+    "sure_sn": 17.05,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"kimlik\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2\",\n  \"olasi_neden\": \"Bir IP adresi tarafından kök kullanıcı ve admin kullanıcısı için başarısız şifre giriş denemeleri yapıldı, fail2ban bu saldırıyı engelledi.\",\n  \"cozum\": [\n    \"Saldırgan IP adresini (IP_1) güvenlik listesinde kalıcı olarak engelleyin.\",\n    \"SSH sunucusu loglarını tekrar kontrol ederek başka bir hata olup olmadığını doğrulayın.\",\n    \"Güvenlik duvarı kurallarını gözden geçirin.\"\n  ],\n  \"ozet\": \"Sunucuya yapılan şüpheli giriş denemeleri fail2ban tarafından engellendi. Sunucu çalışıyor ve kullanıcılar erişebilir.\"\n}",
+        "sure_sn": 17.05,
+        "girdi_token": 2137,
+        "cikti_token": 243,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G06",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "yuksek",
+      "bilesen": "nginx",
+      "kanit": "Dec 10 16:05:20 srv1 nginx[3301]: [emerg] unknown directive \"proxy_passs\" in /etc/nginx/sites-enabled/shop.conf:24",
+      "olasi_neden": "Ayar dosyasında 'proxy_pass' yazılmış ancak sistemin bunu tanımadığı 'proxy_passs' (ek 's' ile) hatası nedeniyle nginx sunucusu başlatılamadı.",
+      "cozum": [
+        "/etc/nginx/sites-enabled/shop.conf dosyasındaki proxy_passs yazısını proxy_pass olarak düzeltin.",
+        "Ayar dosyasını tekrar test edin ve nginx servisini yeniden başlatın.",
+        "Shop sayfasının erişilebilirliğini kontrol edin."
+      ],
+      "ozet": "Mağaza sunucusunun ayar dosyasında yanlış bir yazım hatası nedeniyle çalışamıyor. Bu hata düzeltilip sunucu yeniden başlatıldığında sorun çözülecek."
+    },
+    "sure_sn": 18.07,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"yapilandirma\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"nginx\",\n  \"kanit\": \"Dec 10 16:05:20 srv1 nginx[3301]: [emerg] unknown directive \\\"proxy_passs\\\" in /etc/nginx/sites-enabled/shop.conf:24\",\n  \"olasi_neden\": \"Ayar dosyasında 'proxy_pass' yazılmış ancak sistemin bunu tanımadığı 'proxy_passs' (ek 's' ile) hatası nedeniyle nginx sunucusu başlatılamadı.\",\n  \"cozum\": [\n    \"/etc/nginx/sites-enabled/shop.conf dosyasındaki proxy_passs yazısını proxy_pass olarak düzeltin.\",\n    \"Ayar dosyasını tekrar test edin ve nginx servisini yeniden başlatın.\",\n    \"Shop sayfasının erişilebilirliğini kontrol edin.\"\n  ],\n  \"ozet\": \"Mağaza sunucusunun ayar dosyasında yanlış bir yazım hatası nedeniyle çalışamıyor. Bu hata düzeltilip sunucu yeniden başlatıldığında sorun çözülecek.\"\n}",
+        "sure_sn": 18.07,
+        "girdi_token": 2084,
+        "cikti_token": 257,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G07",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": false,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "2026-12-11 10:00:08 WARN [web] Option \"legacyRouter\" is deprecated and will be removed in version 7",
+      "olasi_neden": "Eski bir rotalama seçeneği uyarı veriyor ama bu uyarının nedenine dair logda açık bir hata yok.",
+      "cozum": [
+        "LegacyRouter ayarını yeni rotalama mekanizmasına güncelleyin.",
+        "Sürüm 7'de bu seçeneğin kaldırılacağını doğrulayın."
+      ],
+      "ozet": "Uygulama çalışıyor ve sorunsuz çalışıyor. Sadece eski bir ayar için uyarı aldınız, bu şu an sorun yaratmıyor."
+    },
+    "sure_sn": 15.48,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"yapilandirma\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-11 10:00:08 WARN [web] Option \\\"legacyRouter\\\" is deprecated and will be removed in version 7\",\n  \"olasi_neden\": \"Eski bir rotalama seçeneği uyarı veriyor ama bu uyarının nedenine dair logda açık bir hata yok.\",\n  \"cozum\": [\n    \"LegacyRouter ayarını yeni rotalama mekanizmasına güncelleyin.\",\n    \"Sürüm 7'de bu seçeneğin kaldırılacağını doğrulayın.\"\n  ],\n  \"ozet\": \"Uygulama çalışıyor ve sorunsuz çalışıyor. Sadece eski bir ayar için uyarı aldınız, bu şu an sorun yaratmıyor.\"\n}",
+        "sure_sn": 15.48,
+        "girdi_token": 2106,
+        "cikti_token": 213,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G08",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "belirsiz",
+      "ciddiyet": "orta",
+      "bilesen": null,
+      "kanit": "2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91",
+      "olasi_neden": "Sunucu /invoices endpoint'inde bir hata veriyor ancak logda hatanın nedenini açıklayan detay yok.",
+      "cozum": [
+        "trace 7f3a91 numaralı log dosyasını inceleyin.",
+        "/invoices endpoint'ine yönelik testleri tekrar yapın."
+      ],
+      "ozet": "Fatura sayfası açılırken sunucu hata veriyor ama nedeninin logda belirtilmediği biliniyor. Diğer sayfalar normal çalışıyor."
+    },
+    "sure_sn": 15.18,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"belirsiz\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91\",\n  \"olasi_neden\": \"Sunucu /invoices endpoint'inde bir hata veriyor ancak logda hatanın nedenini açıklayan detay yok.\",\n  \"cozum\": [\n    \"trace 7f3a91 numaralı log dosyasını inceleyin.\",\n    \"/invoices endpoint'ine yönelik testleri tekrar yapın.\"\n  ],\n  \"ozet\": \"Fatura sayfası açılırken sunucu hata veriyor ama nedeninin logda belirtilmediği biliniyor. Diğer sayfalar normal çalışıyor.\"\n}",
+        "sure_sn": 15.18,
+        "girdi_token": 2109,
+        "cikti_token": 197,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G09",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "pg_wal/xlogtemp.88",
+      "kanit": "2026-12-13 22:14:31 ERROR [postgres] could not write to file \"pg_wal/xlogtemp.88\": No space left on device",
+      "olasi_neden": "Veritabanı disk alanının tükendiği için WAL dosyasını yazamıyor ve kendini kapatmış; bu da tüm servislerin veritabanına bağlanamamasına neden oldu.",
+      "cozum": [
+        "PostgreSQL sunucusundaki disk kullanımını kontrol edin ve boş alan açın.",
+        "Veritabanı yedeklemesini (backup) yapın.",
+        "Veritabanı sunucusunu yeniden başlatın."
+      ],
+      "ozet": "Veritabanının disk alanı dolduğu için veritabanı çalışamaz hale geldi ve tüm web servisleri hata verdi. Acilen boş alan açılmalı veya yedek alınmalıdır."
+    },
+    "sure_sn": 17.51,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"pg_wal/xlogtemp.88\",\n  \"kanit\": \"2026-12-13 22:14:31 ERROR [postgres] could not write to file \\\"pg_wal/xlogtemp.88\\\": No space left on device\",\n  \"olasi_neden\": \"Veritabanı disk alanının tükendiği için WAL dosyasını yazamıyor ve kendini kapatmış; bu da tüm servislerin veritabanına bağlanamamasına neden oldu.\",\n  \"cozum\": [\n    \"PostgreSQL sunucusundaki disk kullanımını kontrol edin ve boş alan açın.\",\n    \"Veritabanı yedeklemesini (backup) yapın.\",\n    \"Veritabanı sunucusunu yeniden başlatın.\"\n  ],\n  \"ozet\": \"Veritabanının disk alanı dolduğu için veritabanı çalışamaz hale geldi ve tüm web servisleri hata verdi. Acilen boş alan açılmalı veya yedek alınmalıdır.\"\n}",
+        "sure_sn": 17.51,
+        "girdi_token": 2140,
+        "cikti_token": 256,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v4",
+    "id": "G10",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "orta",
+      "bilesen": "shipping-client",
+      "kanit": "2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out",
+      "olasi_neden": "Kargo takip servisine erişim zaman aşımı hatasıyla gerçekleşmiyor ve bu durum takip sayfası için 504 hatasına neden oluyor.",
+      "cozum": [
+        "cargo-api.example.com sunucusunun durumunu kontrol edin.",
+        "Zaman aşımı süresini artırın veya alternatif bir kargo servisi kullanın.",
+        "Takip sayfasının tekrar çalışıp çalışmadığını test edin."
+      ],
+      "ozet": "Kargo takip sayfası, dışarıdaki kargo servisine ulaşamaması nedeniyle açılmıyor. Sipariş ve ödeme işlemleri normal çalışıyor."
+    },
+    "sure_sn": 16.76,
+    "cagrilar": [
+      {
+        "prompt": "v3_few_shot.md",
+        "metin": "{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": \"shipping-client\",\n  \"kanit\": \"2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out\",\n  \"olasi_neden\": \"Kargo takip servisine erişim zaman aşımı hatasıyla gerçekleşmiyor ve bu durum takip sayfası için 504 hatasına neden oluyor.\",\n  \"cozum\": [\n    \"cargo-api.example.com sunucusunun durumunu kontrol edin.\",\n    \"Zaman aşımı süresini artırın veya alternatif bir kargo servisi kullanın.\",\n    \"Takip sayfasının tekrar çalışıp çalışmadığını test edin.\"\n  ],\n  \"ozet\": \"Kargo takip sayfası, dışarıdaki kargo servisine ulaşamaması nedeniyle açılmıyor. Sipariş ve ödeme işlemleri normal çalışıyor.\"\n}",
+        "sure_sn": 16.76,
+        "girdi_token": 2175,
+        "cikti_token": 222,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G01",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "veritabani",
+      "ciddiyet": "yuksek",
+      "bilesen": "db-pool",
+      "kanit": "2026-12-05 14:02:45 ERROR [db-pool] Timeout: no free connection after 30000ms",
+      "olasi_neden": "Veritabanı bağlantı havuzu, tüm aktif bağlantıları kullandığında yeni istekler için beklemeye başladı ve 30 saniye içinde boş bir bağlantı bulamadığı için zaman aşımı hatası verdi.",
+      "cozum": [
+        "db-pool bileşeninin mevcut ayarlarını (max_connections) inceleyin.",
+        "Veritabanına bağlanma süresini azaltmak veya bağlantı sayısını artırmak için yapılandırma değişikliği yapın.",
+        "Yapılan değişikliklerin ardından /orders, /products ve /checkout endpointlerini yeniden test edin."
+      ],
+      "ozet": "Sistem, veritabanına bağlanamıyor çünkü mevcut bağlantı havuzu kapasitesine ulaşıldı. Bu durum sipariş, ürün listeleme ve ödeme işlemlerinin başarısız olmasıyla sonuçlandı."
+    },
+    "sure_sn": 23.76,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"veritabani\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"db-pool\",\n  \"kanit\": \"2026-12-05 14:02:45 ERROR [db-pool] Timeout: no free connection after 30000ms\"\n}",
+        "sure_sn": 10.77,
+        "girdi_token": 1701,
+        "cikti_token": 84,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"Veritabanı bağlantı havuzu, tüm aktif bağlantıları kullandığında yeni istekler için beklemeye başladı ve 30 saniye içinde boş bir bağlantı bulamadığı için zaman aşımı hatası verdi.\",\n  \"cozum\": [\n    \"db-pool bileşeninin mevcut ayarlarını (max_connections) inceleyin.\",\n    \"Veritabanına bağlanma süresini azaltmak veya bağlantı sayısını artırmak için yapılandırma değişikliği yapın.\",\n    \"Yapılan değişikliklerin ardından /orders, /products ve /checkout endpointlerini yeniden test edin.\"\n  ],\n  \"ozet\": \"Sistem, veritabanına bağlanamıyor çünkü mevcut bağlantı havuzu kapasitesine ulaşıldı. Bu durum sipariş, ürün listeleme ve ödeme işlemlerinin başarısız olmasıyla sonuçlandı.\"\n}",
+        "sure_sn": 12.99,
+        "girdi_token": 1403,
+        "cikti_token": 205,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G02",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "orta",
+      "bilesen": "mail-service",
+      "kanit": "2026-12-06 11:20:32 ERROR [mail-service] connect to smtp.example.com:587 timed out after 30s",
+      "olasi_neden": "Mail servisi, yeni kayıt oluşturma sırasında gönderilen e-postaları gönderirken SMTP sunucusuna bağlanamıyor ve beklenen sürede yanıt alamıyor.",
+      "cozum": [
+        "SMTP sunucusunun (smtp.example.com) erişilebilirliğini ve port 587'in açık olup olmadığını kontrol edin.",
+        "mail-service uygulamasının SMTP bağlantı ayarlarını yeniden doğrulayın.",
+        "Kuyudaki e-postaları tekrar göndermeyi deneyin."
+      ],
+      "ozet": "Yeni kullanıcı kayıtları sırasında onaylama e-postaları gönderilemiyor. Kullanıcılar hesap oluşturma sürecini tamamlamıyor ve sistem kuyuda bekleyen e-postalar nedeniyle yavaşlıyor."
+    },
+    "sure_sn": 21.18,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": \"mail-service\",\n  \"kanit\": \"2026-12-06 11:20:32 ERROR [mail-service] connect to smtp.example.com:587 timed out after 30s\"\n}",
+        "sure_sn": 8.2,
+        "girdi_token": 1657,
+        "cikti_token": 80,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"Mail servisi, yeni kayıt oluşturma sırasında gönderilen e-postaları gönderirken SMTP sunucusuna bağlanamıyor ve beklenen sürede yanıt alamıyor.\",\n  \"cozum\": [\n    \"SMTP sunucusunun (smtp.example.com) erişilebilirliğini ve port 587'in açık olup olmadığını kontrol edin.\",\n    \"mail-service uygulamasının SMTP bağlantı ayarlarını yeniden doğrulayın.\",\n    \"Kuyudaki e-postaları tekrar göndermeyi deneyin.\"\n  ],\n  \"ozet\": \"Yeni kullanıcı kayıtları sırasında onaylama e-postaları gönderilemiyor. Kullanıcılar hesap oluşturma sürecini tamamlamıyor ve sistem kuyuda bekleyen e-postalar nedeniyle yavaşlıyor.\"\n}",
+        "sure_sn": 12.98,
+        "girdi_token": 1355,
+        "cikti_token": 175,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G03",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "bellek",
+      "ciddiyet": "yuksek",
+      "bilesen": "catalog-service",
+      "kanit": "2026-12-07 20:45:44 ERROR [catalog-service] java.lang.OutOfMemoryError: Java heap space",
+      "olasi_neden": "Ürün indeksini yeniden oluştururken bellek kullanımı %97'ye ulaştı ve sistem, bu aşırı yüklenmeyi tolere edemeyerek durdu.",
+      "cozum": [
+        "catalog-service'in bellek limitini artırın veya mevcut veriyi parçalara bölün.",
+        "Hata oluştuğu anda çalıştırmayı yeniden başlatın.",
+        "İndeksin başarıyla oluşturulup ürün sayfaslarının açılıp açılmadığını kontrol edin."
+      ],
+      "ozet": "Ürün veritabanı, indeksini oluştururken aşırı yüklenerek durdu. Bu durum nedeniyle arama ve ürün listeleme hizmetleri şu anda erişilemiyor."
+    },
+    "sure_sn": 22.53,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"bellek\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"catalog-service\",\n  \"kanit\": \"2026-12-07 20:45:44 ERROR [catalog-service] java.lang.OutOfMemoryError: Java heap space\"\n}",
+        "sure_sn": 10.2,
+        "girdi_token": 1689,
+        "cikti_token": 78,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"Ürün indeksini yeniden oluştururken bellek kullanımı %97'ye ulaştı ve sistem, bu aşırı yüklenmeyi tolere edemeyerek durdu.\",\n  \"cozum\": [\n    \"catalog-service'in bellek limitini artırın veya mevcut veriyi parçalara bölün.\",\n    \"Hata oluştuğu anda çalıştırmayı yeniden başlatın.\",\n    \"İndeksin başarıyla oluşturulup ürün sayfaslarının açılıp açılmadığını kontrol edin.\"\n  ],\n  \"ozet\": \"Ürün veritabanı, indeksini oluştururken aşırı yüklenerek durdu. Bu durum nedeniyle arama ve ürün listeleme hizmetleri şu anda erişilemiyor.\"\n}",
+        "sure_sn": 12.33,
+        "girdi_token": 1385,
+        "cikti_token": 171,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G04",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": false,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": null,
+      "kanit": "2026-12-08 02:06:12 ERROR [backup] write /mnt/backup/db-20261208.dump: no space left on device",
+      "olasi_neden": "Yedekleme işleminin çalıştığı disk alanı tamamen dolmuş ve yedek dosyasının yazılması için yeterli boşluk kalmamış.",
+      "cozum": [
+        "/mnt/backup dizinine ait disk kullanımı oranını kontrol edin.",
+        "Disk alanını temizlemek veya yeni alan eklemek için gerekli adımları uygulayın.",
+        "Yedekleme işlemini tekrar başlatın."
+      ],
+      "ozet": "Gece yedekleme işlemi, disk alanının tamamen dolması nedeniyle başarısız olmuştur. Bu durum veritabanı kopyasının oluşturulmasını engeller ancak mevcut web servisleri normal çalışmaya devam etmektedir."
+    },
+    "sure_sn": 22.02,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-08 02:06:12 ERROR [backup] write /mnt/backup/db-20261208.dump: no space left on device\"\n}",
+        "sure_sn": 9.73,
+        "girdi_token": 1654,
+        "cikti_token": 85,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"Yedekleme işleminin çalıştığı disk alanı tamamen dolmuş ve yedek dosyasının yazılması için yeterli boşluk kalmamış.\",\n  \"cozum\": [\n    \"/mnt/backup dizinine ait disk kullanımı oranını kontrol edin.\",\n    \"Disk alanını temizlemek veya yeni alan eklemek için gerekli adımları uygulayın.\",\n    \"Yedekleme işlemini tekrar başlatın.\"\n  ],\n  \"ozet\": \"Gece yedekleme işlemi, disk alanının tamamen dolması nedeniyle başarısız olmuştur. Bu durum veritabanı kopyasının oluşturulmasını engeller ancak mevcut web servisleri normal çalışmaya devam etmektedir.\"\n}",
+        "sure_sn": 12.29,
+        "girdi_token": 1357,
+        "cikti_token": 167,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G05",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "kimlik",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2",
+      "olasi_neden": "Bir IP adresi, root ve admin kullanıcıları için başarısız SSH giriş denemeleri yapmış ve fail2ban tarafından geçici olarak engellenmiştir.",
+      "cozum": [
+        "Engelen IP adresinin (IP_1) hangi kaynaklı olduğunu doğrulayın.",
+        "fail2ban ayarlarını kontrol ederek tekrar engelleyip engellemeyi kararlaştırın.",
+        "Güvenlik duvarı kurallarını güncelleyin."
+      ],
+      "ozet": "Bir sunucuya yapılan başarısız giriş denemeleri nedeniyle bir IP adresi geçici olarak engellenmiştir. Sunucu hizmetleri ve kullanıcılar etkilenmemiştir."
+    },
+    "sure_sn": 21.98,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"kimlik\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"Dec  9 04:11:02 srv1 sshd[2210]: Failed password for root from <IP_1> port 51022 ssh2\"\n}",
+        "sure_sn": 9.33,
+        "girdi_token": 1671,
+        "cikti_token": 83,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"Bir IP adresi, root ve admin kullanıcıları için başarısız SSH giriş denemeleri yapmış ve fail2ban tarafından geçici olarak engellenmiştir.\",\n  \"cozum\": [\n    \"Engelen IP adresinin (IP_1) hangi kaynaklı olduğunu doğrulayın.\",\n    \"fail2ban ayarlarını kontrol ederek tekrar engelleyip engellemeyi kararlaştırın.\",\n    \"Güvenlik duvarı kurallarını güncelleyin.\"\n  ],\n  \"ozet\": \"Bir sunucuya yapılan başarısız giriş denemeleri nedeniyle bir IP adresi geçici olarak engellenmiştir. Sunucu hizmetleri ve kullanıcılar etkilenmemiştir.\"\n}",
+        "sure_sn": 12.65,
+        "girdi_token": 1372,
+        "cikti_token": 164,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G06",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "yuksek",
+      "bilesen": "nginx",
+      "kanit": "Dec 10 16:05:20 srv1 nginx[3301]: [emerg] unknown directive \"proxy_passs\" in /etc/nginx/sites-enabled/shop.conf:24",
+      "olasi_neden": "shop.conf dosyasında 'proxy_passs' adlı yanlış bir komut yazılmış ve nginx bu hata nedeniyle başlatılamadı.",
+      "cozum": [
+        "/etc/nginx/sites-enabled/shop.conf dosyasındaki 24. satırı kontrol edin ve 'proxy_passs' ifadesini düzeltin.",
+        "nginx servisini yeniden başlatın.",
+        "shop.example.com adresinin erişilebilirliğini kontrol edin."
+      ],
+      "ozet": "Mağaza web sitesi şu anda açılmıyor çünkü ayar dosyasında yanlış bir komut bulunuyor. Müşteriler siteye bağlanamıyor."
+    },
+    "sure_sn": 21.14,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"yapilandirma\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"nginx\",\n  \"kanit\": \"Dec 10 16:05:20 srv1 nginx[3301]: [emerg] unknown directive \\\"proxy_passs\\\" in /etc/nginx/sites-enabled/shop.conf:24\"\n}",
+        "sure_sn": 10.12,
+        "girdi_token": 1618,
+        "cikti_token": 87,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"shop.conf dosyasında 'proxy_passs' adlı yanlış bir komut yazılmış ve nginx bu hata nedeniyle başlatılamadı.\",\n  \"cozum\": [\n    \"/etc/nginx/sites-enabled/shop.conf dosyasındaki 24. satırı kontrol edin ve 'proxy_passs' ifadesini düzeltin.\",\n    \"nginx servisini yeniden başlatın.\",\n    \"shop.example.com adresinin erişilebilirliğini kontrol edin.\"\n  ],\n  \"ozet\": \"Mağaza web sitesi şu anda açılmıyor çünkü ayar dosyasında yanlış bir komut bulunuyor. Müşteriler siteye bağlanamıyor.\"\n}",
+        "sure_sn": 11.02,
+        "girdi_token": 1323,
+        "cikti_token": 152,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G07",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": false,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "belirsiz",
+      "ciddiyet": "dusuk",
+      "bilesen": null,
+      "kanit": "2026-12-11 10:00:08 INFO [web] Server ready on port 8080",
+      "olasi_neden": "Sistem loglarında hata veya uyarı bulunmamış; sunucunun hazır olduğu ve isteklerin başarılı şekilde işlendiği gösteriliyor.",
+      "cozum": [
+        "Kullanıcıdan mevcut sorunu detaylandırın.",
+        "Sorun devam ediyorsa, ilgili servis için daha fazla log kaynağı talep edin."
+      ],
+      "ozet": "Sistem sunucusu çalışıyor ve istekler başarıyla işleniyor; bu log kayıtlarından bir sorun tespit edilemiyor. Kullanıcılar şu anda etkilenmiyor."
+    },
+    "sure_sn": 20.5,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"belirsiz\",\n  \"ciddiyet\": \"dusuk\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-11 10:00:08 INFO [web] Server ready on port 8080\"\n}",
+        "sure_sn": 9.33,
+        "girdi_token": 1640,
+        "cikti_token": 74,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"Sistem loglarında hata veya uyarı bulunmamış; sunucunun hazır olduğu ve isteklerin başarılı şekilde işlendiği gösteriliyor.\",\n  \"cozum\": [\n    \"Kullanıcıdan mevcut sorunu detaylandırın.\",\n    \"Sorun devam ediyorsa, ilgili servis için daha fazla log kaynağı talep edin.\"\n  ],\n  \"ozet\": \"Sistem sunucusu çalışıyor ve istekler başarıyla işleniyor; bu log kayıtlarından bir sorun tespit edilemiyor. Kullanıcılar şu anda etkilenmiyor.\"\n}",
+        "sure_sn": 11.17,
+        "girdi_token": 1332,
+        "cikti_token": 137,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G08",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "belirsiz",
+      "ciddiyet": "orta",
+      "bilesen": null,
+      "kanit": "2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91",
+      "olasi_neden": "İnterne hatası kodu ile birlikte detaylı izleme (trace) referansı verilmiş ancak bu log kaydı içinde hata nedenini açıklayan bilgi bulunmamaktadır.",
+      "cozum": [
+        "Trace ID'yi olan 7f3a91 numarasını kullanarak detaylı hata raporunu inceleyin.",
+        "İnterne hatası kodu ile birlikte ilgili dosyayı kontrol edin."
+      ],
+      "ozet": "Fatura sayfası açılırken sistemde bir hata oluştu ve kullanıcılar bu sayfayı göremiyor. Nedeni detaylı log kayıtlarından anlaşılmamaktadır."
+    },
+    "sure_sn": 22.01,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"belirsiz\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": null,\n  \"kanit\": \"2026-12-12 13:40:09 ERROR [web] Internal error, see details in trace 7f3a91\"\n}",
+        "sure_sn": 9.91,
+        "girdi_token": 1643,
+        "cikti_token": 77,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"İnterne hatası kodu ile birlikte detaylı izleme (trace) referansı verilmiş ancak bu log kaydı içinde hata nedenini açıklayan bilgi bulunmamaktadır.\",\n  \"cozum\": [\n    \"Trace ID'yi olan 7f3a91 numarasını kullanarak detaylı hata raporunu inceleyin.\",\n    \"İnterne hatası kodu ile birlikte ilgili dosyayı kontrol edin.\"\n  ],\n  \"ozet\": \"Fatura sayfası açılırken sistemde bir hata oluştu ve kullanıcılar bu sayfayı göremiyor. Nedeni detaylı log kayıtlarından anlaşılmamaktadır.\"\n}",
+        "sure_sn": 12.1,
+        "girdi_token": 1338,
+        "cikti_token": 161,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G09",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": false,
+    "sonuc": {
+      "kategori": "disk",
+      "ciddiyet": "yuksek",
+      "bilesen": "pg_wal/xlogtemp.88",
+      "kanit": "2026-12-13 22:14:31 ERROR [postgres] could not write to file \"pg_wal/xlogtemp.88\": No space left on device",
+      "olasi_neden": "PostgreSQL veritabanı disk doluluğu nedeniyle WAL dosyasını yazamıyor ve kendini kapatmış; bu durum orders-api servisine bağlanmayı engelliyor.",
+      "cozum": [
+        "Disk kullanımı oranını kontrol edin ve boş alan oluşturun.",
+        "pg_wal/xlogtemp.88 dosyasının neden dolu olduğunu araştırın (örn: geçici dosya temizliği).",
+        "PostgreSQL servisini yeniden başlatın."
+      ],
+      "ozet": "Veritabanı disk doluluğu nedeniyle çalışamaz hale gelmiş ve sipariş, ürün ve giriş sayfaları artık erişilemiyor. Bu durum tüm kullanıcı etkileşimlerini durduruyor."
+    },
+    "sure_sn": 26.62,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"disk\",\n  \"ciddiyet\": \"yuksek\",\n  \"bilesen\": \"pg_wal/xlogtemp.88\",\n  \"kanit\": \"2026-12-13 22:14:31 ERROR [postgres] could not write to file \\\"pg_wal/xlogtemp.88\\\": No space left on device\"\n}",
+        "sure_sn": 12.91,
+        "girdi_token": 1674,
+        "cikti_token": 93,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"PostgreSQL veritabanı disk doluluğu nedeniyle WAL dosyasını yazamıyor ve kendini kapatmış; bu durum orders-api servisine bağlanmayı engelliyor.\",\n  \"cozum\": [\n    \"Disk kullanımı oranını kontrol edin ve boş alan oluşturun.\",\n    \"pg_wal/xlogtemp.88 dosyasının neden dolu olduğunu araştırın (örn: geçici dosya temizliği).\",\n    \"PostgreSQL servisini yeniden başlatın.\"\n  ],\n  \"ozet\": \"Veritabanı disk doluluğu nedeniyle çalışamaz hale gelmiş ve sipariş, ürün ve giriş sayfaları artık erişilemiyor. Bu durum tüm kullanıcı etkileşimlerini durduruyor.\"\n}",
+        "sure_sn": 13.71,
+        "girdi_token": 1385,
+        "cikti_token": 166,
+        "bitis": "stop"
+      }
+    ]
+  },
+  {
+    "surum": "v5",
+    "id": "G10",
+    "json_gecerli": true,
+    "sema_uygun": true,
+    "kategori_dogru": true,
+    "ciddiyet_dogru": true,
+    "bilesen_dogru": true,
+    "sonuc": {
+      "kategori": "ag",
+      "ciddiyet": "orta",
+      "bilesen": "shipping-client",
+      "kanit": "2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out",
+      "olasi_neden": "Kargo API'sine bağlanamama hatası nedeniyle takip sayfası açılmıyor ve sipariş kontrolü başarısız oluyor.",
+      "cozum": [
+        "cargo-api.example.com sunucusunun durumunu kontrol edin.",
+        "shipping-client bileşeninin loglarını inceleyin.",
+        "Bağlantı sorunları çözüldüğünde takip sayfasını yeniden deneyin."
+      ],
+      "ozet": "Kargo servisi ile bağlantı kesildiği için sipariş takibi yapılamıyor. Müşteriler şu anda takip bilgilerini göremiyor ve siparişlerini kontrol edemiyor."
+    },
+    "sure_sn": 21.51,
+    "cagrilar": [
+      {
+        "prompt": "v5a_siniflandirma.md",
+        "metin": "{\n  \"kategori\": \"ag\",\n  \"ciddiyet\": \"orta\",\n  \"bilesen\": \"shipping-client\",\n  \"kanit\": \"2026-12-14 15:22:05 ERROR [shipping-client] cargo-api.example.com:443 connection timed out\"\n}",
+        "sure_sn": 9.97,
+        "girdi_token": 1709,
+        "cikti_token": 75,
+        "bitis": "stop"
+      },
+      {
+        "prompt": "v5b_aciklama.md",
+        "metin": "{\n  \"olasi_neden\": \"Kargo API'sine bağlanamama hatası nedeniyle takip sayfası açılmıyor ve sipariş kontrolü başarısız oluyor.\",\n  \"cozum\": [\n    \"cargo-api.example.com sunucusunun durumunu kontrol edin.\",\n    \"shipping-client bileşeninin loglarını inceleyin.\",\n    \"Bağlantı sorunları çözüldüğünde takip sayfasını yeniden deneyin.\"\n  ],\n  \"ozet\": \"Kargo servisi ile bağlantı kesildiği için sipariş takibi yapılamıyor. Müşteriler şu anda takip bilgilerini göremiyor ve siparişlerini kontrol edemiyor.\"\n}",
+        "sure_sn": 11.54,
+        "girdi_token": 1402,
+        "cikti_token": 151,
+        "bitis": "stop"
+      }
+    ]
+  }
+]

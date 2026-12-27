@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "kategori": {
+      "type": "string",
+      "enum": ["veritabani", "ag", "bellek", "disk", "kimlik", "yapilandirma", "sorun_yok", "belirsiz"]
+    },
+    "ciddiyet": {"type": "string", "enum": ["dusuk", "orta", "yuksek"]},
+    "bilesen": {"type": ["string", "null"]},
+    "kanit": {"type": "string"},
+    "olasi_neden": {"type": "string"},
+    "cozum": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 3},
+    "ozet": {"type": "string"}
+  },
+  "required": ["kategori", "ciddiyet", "bilesen", "kanit", "olasi_neden", "cozum", "ozet"]
+}

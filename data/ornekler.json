@@ -1,0 +1,86 @@
+[
+  {
+    "id": "O01",
+    "zorluk": "normal",
+    "log": [
+      "2026-12-02 09:14:03 INFO  [web] GET /products 200 38ms",
+      "2026-12-02 09:14:10 ERROR [reports-db] Replication stopped: could not apply row event on table sales",
+      "2026-12-02 09:14:41 WARN  [reports-db] Replica is 1840 seconds behind primary",
+      "2026-12-02 09:15:02 ERROR [web] GET /reports/daily 503 replica not in sync",
+      "2026-12-02 09:15:08 INFO  [web] GET /cart 200 41ms",
+      "2026-12-02 09:15:12 INFO  [web] POST /checkout 200 120ms"
+    ],
+    "beklenen": {
+      "kategori": "veritabani",
+      "ciddiyet": "orta",
+      "bilesen": "reports-db"
+    },
+    "kabul_edilen_bilesenler": [
+      "reports-db"
+    ],
+    "aciklama": "Raporların okuduğu kopya veritabanının eşitlemesi durmuş. Ana site çalışıyor, yalnızca raporlar etkileniyor."
+  },
+  {
+    "id": "O02",
+    "zorluk": "zor",
+    "log": [
+      "2026-12-03 18:30:00 INFO  [deploy] Release 4.2.0 started",
+      "2026-12-03 18:30:04 INFO  [cart-service] Loading settings from /etc/cart/settings.yaml",
+      "2026-12-03 18:30:04 ERROR [cart-service] Invalid value for cache.ttl_seconds: \"five\" (expected integer)",
+      "2026-12-03 18:30:04 ERROR [cart-service] Startup aborted",
+      "2026-12-03 18:30:09 ERROR [nginx] connect() failed (111: Connection refused) upstream: cart-service",
+      "2026-12-03 18:30:09 ERROR [nginx] GET /cart 502",
+      "2026-12-03 18:30:11 ERROR [nginx] POST /checkout 502"
+    ],
+    "beklenen": {
+      "kategori": "yapilandirma",
+      "ciddiyet": "yuksek",
+      "bilesen": "cart-service"
+    },
+    "kabul_edilen_bilesenler": [
+      "cart-service"
+    ],
+    "aciklama": "502 hataları sonuçtur. Sorunu başlatan, ayar dosyasındaki geçersiz değer yüzünden cart-service'in açılamamasıdır."
+  },
+  {
+    "id": "O03",
+    "zorluk": "zor",
+    "log": [
+      "2026-12-04 03:00:00 INFO  [cleanup-job] Started",
+      "2026-12-04 03:00:07 ERROR [cleanup-job] Finished with status 1",
+      "2026-12-04 03:00:07 INFO  [cleanup-job] Next run: 2026-12-05 03:00:00",
+      "2026-12-04 03:00:15 INFO  [web] GET / 200 22ms",
+      "2026-12-04 03:00:21 INFO  [web] GET /products 200 35ms"
+    ],
+    "beklenen": {
+      "kategori": "belirsiz",
+      "ciddiyet": "dusuk",
+      "bilesen": null
+    },
+    "kabul_edilen_bilesenler": [
+      null,
+      "cleanup-job"
+    ],
+    "aciklama": "İş başarısız olmuş ama nedeni yazmıyor. Kullanıcı istekleri normal."
+  },
+  {
+    "id": "O04",
+    "zorluk": "normal",
+    "log": [
+      "2026-12-04 05:30:00 INFO  [newsletter-sync] Sending 312 new subscribers to partner",
+      "2026-12-04 05:30:01 ERROR [newsletter-sync] Partner answered 401 Unauthorized: API key expired",
+      "2026-12-04 05:30:01 WARN  [newsletter-sync] Sync postponed, will retry in 6 hours",
+      "2026-12-04 05:30:12 INFO  [web] GET / 200 23ms",
+      "2026-12-04 05:30:25 INFO  [web] POST /checkout 200 128ms"
+    ],
+    "beklenen": {
+      "kategori": "kimlik",
+      "ciddiyet": "dusuk",
+      "bilesen": "newsletter-sync"
+    },
+    "kabul_edilen_bilesenler": [
+      "newsletter-sync"
+    ],
+    "aciklama": "Bülten servisinin anahtarı reddedilmiş. Arka plan işi olduğu için kullanıcı etkilenmiyor."
+  }
+]
